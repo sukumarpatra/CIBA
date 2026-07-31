@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CIBA — Executive review 2024–2025</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--bg:#E8EEF0;--card:#FFF;--ink:#2B3440;--ink2:#8A94A6;--ink3:#AEB6C2;--line:#EFF2F5;
+--lav:#A99BE0;--lavD:#8B7BD4;--lavL:#C9C1F0;--mint:#7ED4C8;--mintL:#AFE6DE;--blue:#93BEE8;
+--blueL:#BFDAF2;--pos-bg:#E3F6F2;--pos:#3AA795;--neg-bg:#FDECEF;--neg:#DF6379;
+--amb:#C4823C;--amb-bg:#FDF6EC;--r:16px;--sh:0 1px 2px rgba(43,52,64,.04),0 8px 24px rgba(43,52,64,.05)}
+*{box-sizing:border-box;margin:0}body{background:var(--bg);color:var(--ink);
+font-family:Inter,system-ui,sans-serif;font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-weight:600;letter-spacing:-.01em}button{font:inherit;color:inherit;cursor:pointer;background:0;border:0}
+:focus-visible{outline:2px solid var(--lavD);outline-offset:2px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums}.hide{display:none!important}
+svg.ic{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* shell */
+.app{display:grid;grid-template-columns:246px 1fr;min-height:100vh}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{display:none}.mob{display:flex!important}}
+
+/* sidebar */
+.side{background:var(--card);padding:20px 14px;display:flex;flex-direction:column;gap:18px;border-right:1px solid var(--line);overflow-y:auto;position:sticky;top:0;height:100vh}
+.brand{display:flex;align-items:center;gap:10px;padding:0 8px}
+.brand .mk{width:28px;height:28px;border-radius:9px;background:var(--lavD);display:grid;place-items:center;color:#fff;font-weight:700;font-size:12px}
+.brand b{font-size:17px;letter-spacing:-.02em}
+.grp{display:flex;flex-direction:column;gap:2px}.grp .lbl{font-size:10.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);padding:0 10px 6px}
+.nav{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:11px;color:var(--ink2);width:100%;text-align:left;font-size:14px;transition:background .12s,color .12s}
+.nav:hover:not(:disabled){background:#F6F8FA;color:var(--ink)}.nav.on{background:#F2F0FC;color:var(--lavD);font-weight:500}
+.nav .pill{margin-left:auto;font-size:11px;font-weight:600;padding:2px 8px;border-radius:8px;background:#F2F0FC;color:var(--lavD)}
+.nav .pill.w{background:var(--amb-bg);color:var(--amb)}.nav:disabled{opacity:.4;cursor:not-allowed}
+.side .foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.team{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid var(--line);border-radius:13px}
+.team .av{width:32px;height:32px;border-radius:10px;background:var(--mint);display:grid;place-items:center;color:#0E4C46;font-weight:700;font-size:11px}
+.team small{display:block;font-size:11px;color:var(--ink3)}.team b{font-size:13px}
+.bout{border:1px solid var(--line);border-radius:11px;padding:10px;font-size:13px;font-weight:500;color:var(--ink2);transition:background .12s;text-align:center}
+.bout:hover{background:#F6F8FA;color:var(--ink)}
+
+/* main */
+.main{padding:0 clamp(14px,2.4vw,30px) 40px;min-width:0}
+.top{display:flex;align-items:center;gap:12px;padding:16px 0;flex-wrap:wrap}
+.mob{display:none;align-items:center;gap:8px}
+.search{flex:1;min-width:180px;display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:var(--ink3)}
+.search input{border:0;outline:0;background:0;flex:1;font:inherit;color:var(--ink);min-width:0}
+.search kbd{font:inherit;font-size:11px;color:var(--ink3);background:#F4F6F8;padding:2px 7px;border-radius:6px}
+.ibtn{width:36px;height:36px;border-radius:11px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--ink2);position:relative}
+.ibtn:hover{color:var(--ink)}.ibtn .dot{position:absolute;top:6px;right:6px;width:7px;height:7px;border-radius:50%;background:var(--neg);border:1.5px solid var(--card)}
+.me{display:flex;align-items:center;gap:10px}.me .av{width:36px;height:36px;border-radius:12px;background:var(--lavL);display:grid;place-items:center;color:#4A3E86;font-weight:700;font-size:12px}
+.me b{display:block;font-size:13.5px;line-height:1.3}.me small{font-size:11.5px;color:var(--ink3)}
+.ph{display:flex;align-items:flex-start;gap:14px;flex-wrap:wrap;margin:6px 0 18px}.ph h1{font-size:24px}
+.ph .d{font-size:13.5px;color:var(--ink2);margin-top:3px}
+.tools{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap;position:relative}
+.chip{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 13px;font-size:13px;color:var(--ink2)}
+.chip b{color:var(--ink);font-weight:500}.chip:hover{color:var(--ink)}.chip.act{border-color:var(--lav);color:var(--lavD);background:#F8F6FE}
+
+/* pop */
+.pop{position:absolute;top:calc(100% + 8px);right:0;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 32px rgba(43,52,64,.13);padding:8px;min-width:260px;z-index:60}
+.pop h5{font-size:10.5px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--ink3);padding:8px 10px 6px}
+.pop button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 10px;border-radius:9px;font-size:13.5px;color:var(--ink2)}
+.pop button:hover:not(:disabled){background:#F6F8FA;color:var(--ink)}.pop button:disabled{opacity:.4;cursor:not-allowed}
+.pop button.on{background:#F2F0FC;color:var(--lavD);font-weight:500}
+.pop .tick{margin-left:auto;opacity:0}.pop button.on .tick{opacity:1}
+
+/* notice */
+.ntc{display:flex;gap:12px;align-items:flex-start;background:var(--amb-bg);border:1px solid #F5E4CB;border-radius:14px;padding:13px 16px;margin-bottom:16px;font-size:13.5px;color:#8A6428}
+.ntc svg{stroke:var(--amb);margin-top:1px;flex:none}.ntc button{margin-left:auto;color:var(--amb);font-weight:500;font-size:13px;white-space:nowrap}
+
+/* card */
+.cd{background:var(--card);border-radius:var(--r);padding:18px 20px 20px;box-shadow:var(--sh)}
+.ch{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.ch .ci{width:30px;height:30px;border-radius:10px;background:#F4F6F9;display:grid;place-items:center;color:var(--ink2)}
+.ch h3{font-size:14.5px;font-weight:500;color:var(--ink2)}.ch .r{margin-left:auto;display:flex;gap:7px;flex-wrap:wrap}
+.mn{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:12.5px;color:var(--ink2)}
+.mn:hover{background:#F6F8FA}.mn.act{border-color:var(--lav);color:var(--lavD);background:#F8F6FE}
+.big{font-size:30px;font-weight:600;letter-spacing:-.025em}.big .u{font-size:16px;color:var(--ink3);font-weight:500}
+.dl{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:8px;vertical-align:middle;margin-left:9px}
+.dl.up{background:var(--pos-bg);color:var(--pos)}.dl.dn{background:var(--neg-bg);color:var(--neg)}.dl.fl{background:#F4F6F9;color:var(--ink2)}
+.sub{font-size:13px;color:var(--ink2);margin-top:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:14px}
+.g2{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:1fr 1.55fr;gap:14px;margin-bottom:14px}
+.g22{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+@media(max-width:1050px){.g2,.g3,.g22{grid-template-columns:1fr}}
+.sec{font-size:16px;font-weight:600;margin:24px 0 14px;display:flex;align-items:center;gap:12px}
+.sec .c{font-size:12px;font-weight:500;color:var(--ink3)}
+
+/* stacked cols */
+.stwrap{position:relative;margin-top:20px}.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,6vw,74px);align-items:end;position:relative;z-index:2}
+.col{display:flex;flex-direction:column;justify-content:flex-end;gap:5px}.col .cap{font-size:13px;font-weight:600;text-align:center;margin-bottom:9px}
+.seg{border-radius:7px;transition:filter .15s}.seg:hover{filter:brightness(1.06)}.col.gh .seg{background:#EFF2F5!important;opacity:.55}
+.col .yr{text-align:center;font-size:12.5px;color:var(--ink2);margin-top:12px}.col.gh .cap,.col.gh .yr{color:var(--ink3)}
+.ribs{position:absolute;inset:0;z-index:1;width:100%;height:100%}
+.leg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.leg button{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink2);padding:3px 8px;border-radius:8px}
+.leg button:hover{background:#F6F8FA}.leg button.off{opacity:.35}.leg i{width:9px;height:9px;border-radius:3px;display:inline-block}
+
+/* bars */
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end;height:190px;margin-top:22px}
+.bc{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px;height:100%;cursor:pointer}
+.bv{font-size:12.5px;font-weight:600;color:var(--ink2)}.bc.hi .bv{color:var(--lavD)}
+.br{width:100%;max-width:46px;border-radius:9px;background:#EFF2F5;transition:filter .15s}
+.bc.hi .br{background:var(--lav)}.bc:hover .br{filter:brightness(.96)}
+.bl{font-size:12px;color:var(--ink3);text-align:center;line-height:1.35}.bc.hi .bl{color:var(--ink);font-weight:500}
+
+/* donut */
+.dnwrap{position:relative;width:100%;height:210px}
+.dnmid{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center;padding-bottom:52px}
+.dnmid b{display:block;font-size:26px;font-weight:600}.dnmid small{font-size:12px;color:var(--ink3)}
+
+/* splits */
+.splits{display:flex;margin:4px 0 18px}.sp{flex:1;padding-left:12px;border-left:3px solid var(--lav)}
+.sp:nth-child(2){border-left-color:var(--mint)}.sp:nth-child(3){border-left-color:var(--blue)}.sp:nth-child(4){border-left-color:var(--lavL)}
+.sp .k{font-size:12.5px;color:var(--ink2)}.sp .v{font-size:19px;font-weight:600;margin-top:2px}
+
+/* table */
+.tw{overflow-x:auto}.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{text-align:left;font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3);padding:0 12px 12px 0;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap}
+.tbl th:hover{color:var(--ink2)}.tbl th .ar{opacity:0;font-size:10px}.tbl th.srt .ar{opacity:1}
+.tbl td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:middle}.tbl tr:last-child td{border-bottom:0}
+.tbl .ap{display:flex;align-items:center;gap:10px;font-weight:500}
+.tbl .ic2{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:10px;font-weight:700;flex:none}
+.rate{display:flex;align-items:center;gap:10px;min-width:110px}.rate .tr{flex:1;height:5px;background:#EFF2F5;border-radius:3px;overflow:hidden}
+.rate .fl{height:100%;border-radius:3px}.tbl .am{font-weight:600;text-align:right;white-space:nowrap}.tbl .ty{color:var(--ink2)}
+.tbl tr.gr td{font-weight:600;background:var(--line);border-top:2px solid var(--ink3)}
+
+/* findings */
+.fds{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
+.fd{background:var(--card);border-radius:var(--r);padding:18px 20px 20px;box-shadow:var(--sh);border-top:3px solid var(--lav);text-align:left;width:100%;display:block;transition:box-shadow .14s}
+.fd:hover{box-shadow:0 1px 2px rgba(43,52,64,.06),0 12px 32px rgba(43,52,64,.09)}
+.fd.crit{border-top-color:var(--neg)}.fd.high{border-top-color:#E8B96A}.fd.good{border-top-color:var(--mint)}.fd.watch{border-top-color:var(--blue)}
+.fd .lv{font-size:10.5px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--lavD)}
+.fd.crit .lv{color:var(--neg)}.fd.high .lv{color:var(--amb)}.fd.good .lv{color:var(--pos)}.fd.watch .lv{color:var(--blue)}
+.fd h4{font-size:15.5px;margin:8px 0 7px;line-height:1.35}.fd p{font-size:13.5px;color:var(--ink2)}
+.fd .more{display:none;margin-top:10px;font-size:13.5px;color:var(--ink2);border-top:1px solid var(--line);padding-top:10px;line-height:1.65}
+.fd.open .more{display:block}.fd .ref{font-size:11.5px;color:var(--ink3);margin-top:11px;padding-top:10px;border-top:1px solid var(--line);display:flex;gap:8px;align-items:center}
+.fd .ref .ex{margin-left:auto;color:var(--lavD);font-weight:500}
+
+/* progress */
+.rail{border-left:2px solid var(--line);margin-left:8px;padding-left:0}.stp{position:relative;padding:0 0 20px 24px}
+.stp:last-child{padding-bottom:0}.stp:before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;background:var(--card);border:2px solid var(--lav);border-radius:50%}
+.stp.now:before{background:var(--lavD);border-color:var(--lavD)}.stp .yt{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
+.stp .tx{font-size:14px;margin-top:3px;color:var(--ink2);line-height:1.6}
+.trks{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.trk{background:var(--card);border-radius:var(--r);padding:18px 20px;box-shadow:var(--sh)}
+.trk h4{font-size:15px;margin-bottom:14px}
+
+/* prose */
+.prose h3{font-size:16px;margin:22px 0 8px}.prose p{color:var(--ink2);margin:0 0 12px;line-height:1.7;max-width:78ch}
+.prose ul{color:var(--ink2);margin:0 0 14px;padding-left:20px}.prose li{margin-bottom:6px;line-height:1.65}
+.prose code{background:#F4F6F8;padding:1px 6px;border-radius:6px;font-size:12.5px}
+.empty{text-align:center;padding:54px 20px;color:var(--ink3)}.empty b{display:block;color:var(--ink2);font-size:15px;margin-bottom:5px;font-weight:500}
+
+/* notes */
+.nlist{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.nt{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font-size:13.5px}
+.nt small{display:block;color:var(--ink3);font-size:11.5px;margin-top:3px}.nt button{margin-left:auto;color:var(--ink3)}.nt button:hover{color:var(--neg)}
+
+/* tooltip style for hovering on bars/segs */
+.tip{position:fixed;z-index:90;background:var(--ink);color:#fff;font-size:12px;padding:6px 10px;border-radius:8px;pointer-events:none;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.2);display:none}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* refresh */
+.spin{animation:spin .8s linear infinite;transform-origin:center}@keyframes spin{to{transform:rotate(360deg)}}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;font-size:13px;padding:11px 16px;border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.25);z-index:120;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;max-width:min(92vw,460px);display:flex;gap:10px;align-items:flex-start;line-height:1.45}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{background:#1E6E60}.toast.err{background:#9E3550}
+/* research */
+.rdivs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.rdiv{background:var(--card);border-radius:var(--r);padding:0;box-shadow:var(--sh);overflow:hidden;cursor:pointer;transition:box-shadow .14s,transform .14s;display:flex;flex-direction:column}
+.rdiv:hover{box-shadow:0 1px 2px rgba(43,52,64,.06),0 12px 32px rgba(43,52,64,.1);transform:translateY(-2px)}
+.rdiv .rbanner{height:6px;width:100%}.rdiv .rbody{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
+.rdiv .rcode{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.rdiv h4{font-size:16px;font-weight:600;margin-bottom:8px;line-height:1.35}
+.rdiv .rdesc{font-size:13.5px;color:var(--ink2);line-height:1.6;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.rdiv .rmeta{display:flex;gap:14px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--ink3)}
+.rdiv .rmeta b{color:var(--ink2);font-weight:600}
+.rdiv .ropen{margin-left:auto;color:var(--lavD);font-weight:600;font-size:12.5px}
+.ifr-wrap{position:relative;background:var(--card);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;min-height:70vh}
+.ifr-bar{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:#FAFBFC}
+.ifr-bar .back{display:flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--lavD);padding:7px 14px;border-radius:10px;border:1px solid var(--lav);background:#F8F6FE;transition:background .12s}
+.ifr-bar .back:hover{background:#EFECFB}
+.ifr-bar .ifr-title{font-size:14px;font-weight:600;color:var(--ink)}
+.ifr-bar .ifr-code{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--ink3);text-transform:uppercase}
+.ifr-bar .ifr-link{margin-left:auto;font-size:12.5px;color:var(--lavD);font-weight:500;text-decoration:none}
+.ifr-bar .ifr-link:hover{text-decoration:underline}
+.ifr-frame{width:100%;border:0;min-height:75vh;background:#fff}
+.toast svg{flex:none;margin-top:1px;width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2}
+</style>
+</head>
+<body>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="xlsInput" accept=".xlsx,.xls" style="display:none">
+<div class="app">
+<aside class="side" id="sidebar"></aside>
+<main class="main">
+  <div class="top">
+    <button class="ibtn mob" id="hamBtn" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24"><path d="M3 12h18M3 6h18M3 18h18"/></svg></button>
+    <label class="search"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" placeholder="Search everything" aria-label="Search"><kbd>/</kbd></label>
+    <div style="position:relative"><button class="ibtn" id="bellBtn" aria-label="Open issues"><svg class="ic" viewBox="0 0 24 24"><path d="M18 8A6 6 0 106 8c0 7-3 8-3 8h18s-3-1-3-8M13.7 21a2 2 0 01-3.4 0"/></svg><i class="dot"></i></button><div class="pop hide" id="bellPop"></div></div>
+    <div style="position:relative"><button class="ibtn" id="addBtn" aria-label="Add note"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><div class="pop hide" id="addPop" style="width:300px"><h5>Add a review note</h5><textarea id="nTxt" rows="3" placeholder="e.g. Ask finance about the research head revision" style="width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:13.5px;resize:vertical;outline:0"></textarea><div style="display:flex;gap:8px;padding:8px 0 2px"><button id="nSave" style="flex:1;justify-content:center;background:var(--lavD);color:#fff;border-radius:10px;padding:9px;font-weight:500;font-size:13px">Save note</button></div></div></div>
+    <button class="ibtn" id="expBtn" aria-label="Export current view as CSV" title="Export current view as CSV"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4M4 21h16"/></svg></button>
+    <button class="ibtn" id="xlsBtn" aria-label="Export data spreadsheet (.xlsx)" title="Export the editable data spreadsheet (.xlsx)"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 8l8 8M16 8l-8 8"/></svg></button>
+    <button class="ibtn" id="refBtn" aria-label="Refresh data from spreadsheet" title="Refresh from spreadsheet in the folder"><svg class="ic" viewBox="0 0 24 24"><path d="M21 12a9 9 0 11-2.64-6.36M21 3v6h-6"/></svg></button>
+    <div class="me"><span class="av">CB</span><div><b>ICAR-CIBA</b><small id="dsInfo">Executive review</small></div></div>
+  </div>
+  <div class="ph"><div><h1 id="pgT">Overview</h1><div class="d" id="pgD">Two-year comparison · 2024 against 2025</div></div>
+    <div class="tools">
+      <div style="position:relative"><button class="chip" id="basisBtn"><b id="basisL">Revised estimate</b><svg class="ic" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></button><div class="pop hide" id="basisPop"><h5>Amounts shown as</h5><button data-b="re" class="on">Revised estimate<span class="tick">✓</span></button><button data-b="ex">Spent to 31 December<span class="tick">✓</span></button></div></div>
+      <div style="position:relative"><button class="chip" id="filtBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span id="filtL">Filter</span></button><div class="pop hide" id="filtPop"><h5>Severity</h5><button data-s="all" class="on">All<span class="tick">✓</span></button><button data-s="crit">Critical<span class="tick">✓</span></button><button data-s="high">High<span class="tick">✓</span></button><button data-s="watch">Watch<span class="tick">✓</span></button><button data-s="good">Positive<span class="tick">✓</span></button></div></div>
+    </div>
+  </div>
+  <div id="ntcBox"></div>
+  <div id="view"></div>
+</main>
+</div>
+<script>
+/* ═══════════════════════════ DATA ═══════════════════════════ */
+let H=[{n:"Pension",c:"#C9C1F0",re:[3010,3060],ex:[2469.96,2555.27]},{n:"Salaries",c:"#A99BE0",re:[2880,3104],ex:[2390.79,2553.45]},{n:"Capital",c:"#93BEE8",re:[961,585],ex:[386.16,254.41]},{n:"Administration",c:"#BFDAF2",re:[708,766.16],ex:[653.88,631.63]},{n:"Operational",c:"#AFE6DE",re:[230,256.02],ex:[186.48,196.09]},{n:"Research",c:"#7ED4C8",re:[240,119.52],ex:[199.86,99.21]}];
+let TOT={re:[8444,8414],ex:[6614.74,6775.14]};
+let CAD=[{g:"Scientists",s:73,f:[58,62],d:"HOD, HoRs, principal, senior and scientist grades"},{g:"Technical",s:31,f:[18,14],d:"Technical officers and assistants — labs, hatcheries, field trials"},{g:"Admin",s:40,f:[24,24],d:"Finance, stores, establishment"},{g:"Support",s:30,f:[8,8],d:"Skilled support staff — site and facility operations"}];
+let CADFULL=[[" Director (RMP)",1,1,0],[" HOD",4,3,1],[" HoRs",1,1,0],[" Principal Scientist",2,0,2],[" Sr. Scientist",14,9,5],[" Scientist",52,49,3],[" Technical Officers / Assistants",31,14,17],[" Chief Administrative Officer",1,1,0],[" Senior Administrative Officer",1,0,1],[" Administrative Officer",1,1,0],[" CFAO / Dy. Director Finance",1,1,0],[" Sr. Finance & Accounts Officer",1,0,1],[" Finance & Accounts Officer",0,1,0],[" Asst. Finance & Accounts Officer",1,1,0],[" Asst. Administrative Officer",4,1,3],[" Principal Private Secretary",1,0,1],[" Private Secretary",2,1,1],[" Personal Assistant",3,2,1],[" Assistant",13,10,3],[" Upper Division Clerk",5,2,3],[" Lower Division Clerk",6,3,3],[" Skilled Support Staff",30,8,22]];
+let DIV=[{ab:"AAHED",n:"Aquatic Animal Health & Environment",p:23,i:10,e:13,c:"#A99BE0",desc:"Disease surveillance, diagnostics and therapeutics, antimicrobial resistance monitoring, environmental monitoring, climate risk assessment, food safety and traceability. Holds the NABL-accredited national referral laboratory.",pis:["Shashi Shekhar M — WSSV genotyping, flow cytometry, genome sequencing","Poornima M — CRISPR/Cas diagnostics for pathogen detection","Ananda Raja R — EHP–Vibrio interaction; IoT-blockchain traceability","Kumararaja P — Aquaculture pond ageing on soil and water quality","Vidya Rajendran — Parasitic fish disease management","Sathish Kumar T — EHP Cura field evaluation; white muscle and white feces syndrome","Bhuvaneswari T — Mud crab disease prevalence and control","Subhendu Kumar Otta — NSPAAD referral laboratory; INFAAR network","Patil P K — AINP Fish Health network","Sujeet Kumar — Vibrio molecular diagnostics","Muralidhar M — NICRA climate resilience; IoT soil and water monitoring","Ezhil Praveena P — NSPAAD shrimp diseases; point of care diagnostics"]},{ab:"NGBD",n:"Nutrition, Genetics & Biotechnology",p:15,i:5,e:10,c:"#C9C1F0",desc:"Feed cost reduction through indigenous ingredients and fermentation, live feed production, genomics for economic traits, bioinformatics tools, and the flagship SIPNSF super-intensive system.",pis:["Kumaraguru Vasagam K P — Live feeds; new-age shrimp rearing; SIPNSF (three project lines)","Vinaya Kumar Katneni — Whole genome sequencing; growth and salinity adaptation signatures","Ambasankar K — Diversified feed ingredients; newer feeds and feeding systems","Anantharaja K — Optimised nutrients and feed for finfish grow-out","Ashok Kumar J — Dietary alterations for abiotic stress; climate adaptation atlas"]},{ab:"FCD",n:"Finfish Culture",p:13,i:7,e:6,c:"#93BEE8",desc:"Captive breeding, nursery management, larval rearing and grow-out for seabass, red snapper, milkfish, grey mullet, pearlspot, seabream and brackishwater ornamentals. Holds a patented milkfish seed production technology.",pis:["Kailasam M — Grey mullet and red snapper seed; ornamental aquariculture; SC cluster farming","Makesh M — Indigenous fish cell lines; recombinant microalgae VNN vaccine","Sherly Tomy — Assisted reproduction and genome editing in Lates calcarifer","Jayakumar R — Siganus broodstock development","Sivamani B — Pearlspot selective breeding","Subburaj R — Reliable finfish seed production","Sandeep K P — Live feed enrichment; Scatophagus population genetics","Dani Thomas — AINP Ornamental Fish"]},{ab:"CCD",n:"Crustacean Culture",p:10,i:4,e:6,c:"#BFDAF2",desc:"Shrimp and crab production systems, soil and water amelioration, seaweed integration, geospatial planning. Holds the P. indicus genetic improvement programme and the AI precision aquaculture line.",pis:["Akshaya Panigrahi — P. indicus genetic improvement; biofloc systems","Nila Rekha P — AI-based precision aquaculture; seaweed demonstration","Jayanthi M — Geospatial mapping of potential zones, Maharashtra","Saraswathy R — Soil and water amelioration","Shyne Anand P — Kuruma shrimp captive broodstock development","Aravind R — Brackishwater seaweed seedling production","Raymond Jani Angel J — Blue swimmer crab seed production and commercialisation"]},{ab:"SSD",n:"Social Science",p:8,i:7,e:1,c:"#7ED4C8",desc:"Economic analysis, gender participation, livelihood integration, front-line demonstration, insurance model development and technology adoption. Home of the insurance work — the clearest research-to-market pathway in these reports.",pis:["Ravisankar T — Technology demonstration for SC livelihood","Sairam C V — Economic analysis in brackishwater production","Shanthi B — Gender participation and environmental challenges","Kumaran M — Integrated livelihood development for SC families","Geetha R — Diversification for alternate livelihood; insurance models","Mahalakshmi P — Front-line demonstration on mud crab and blue swimmer crab"]},{ab:"KRC",n:"Kakdwip Research Centre, West Bengal",p:4,i:4,e:0,c:"#AFE6DE",desc:"Regional demonstration and dissemination, field validation and economic evaluation, captive breeding of candidate species for the Sundarbans and eastern coastal belt. Runs the zero-input integrated aqua-horti-poultry model for SC farmer families.",pis:["Debasis De — Demonstration and dissemination of brackishwater technologies; captive breeding of candidate species","Sanjoy Das — Sustainable and economically viable models for SC livelihood"]},{ab:"NGRC",n:"Navsari Research Centre, Gujarat",p:5,i:4,e:1,c:"#E4E9EF",desc:"Western-region adaptation: cost-effective brackishwater systems, SC livelihood and skill development, seaweed assessment, mud crab box culture. Gujarat is where vannamei collapsed on disease and farmers pivoted to black tiger — this centre sits closest to that shift.",pis:["Akshaya Panigrahi — Cost-effective brackishwater aquaculture models","Pankaj Amrut Patil — Mud crab box culture in aquaculture ponds","Jose Antony — Livelihood enhancement and skill development for SC communities","Pragyan Dash — Assessment and utilisation of seaweeds from the western region"]}];
+let ENG=[[1,"Liquid mineral solution evaluation","Devee Nutri International, Telangana","Feed & nutrition",7.08],[2,"SIPNSF technology — TAHDCO","TAHDCO, Tamil Nadu","SIPNSF",6.08],[3,"Eco-smart SIPNSF validation","Rakesh Shukla, Maharashtra","SIPNSF",2.95],[4,"Shrimp crop insurance","Bajaj Allianz General Insurance, Pune","Insurance",5.50],[5,"Nano-encapsulated phytase efficacy","Nutricape Pvt. Ltd., Tamil Nadu","Feed & nutrition",7.08],[6,"AVT aqua products on shrimp immunity","AVT Natural Products Ltd., Chennai","Feed & nutrition",8.90],[7,"Brackishwater technology consultancy","Uday Aqua Connects Pvt. Ltd., Telangana","Advisory",11.80],[8,"SIPNSF validation — RGCA","Rajiv Gandhi Centre for Aquaculture (MPEDA)","SIPNSF",6.00],[9,"Multiplex real-time PCR kit transfer","RS PCR Labs, Andhra Pradesh","Diagnostics",2.36],[10,"CIBA EHP Cura Gro Plus transfer","V.K. Aqua Feeds, Andhra Pradesh","Diagnostics",5.90],[11,"Shrimp seed line performance trials","Konabay India Pvt. Ltd., Andhra Pradesh","Genetics",5.31],[12,"SIPNSF pilot-scale — Sandhya","Sandhya Aqua Group, Andhra Pradesh","SIPNSF",7.08],[13,"PlanktonPlus and HortiPlus transfer","Neelkanth Mishra, Maharashtra","Input transfer",5.90],[14,"SIPNSF validation — GFCCA","Gujarat Fisheries Central Co-op (GFCCA)","SIPNSF",17.16],[15,"Guar high protein meal evaluation","Meghraj International, Haryana","Feed & nutrition",9.44],[16,"Brackishwater aquaculture development","Directorate of Fisheries, Goa","Advisory",6.00],[17,"SIPNSF pilot-scale — Green Wave","Green Wave Aqua Genesis, Tamil Nadu","SIPNSF",7.08]];
+const CLU=k=>CL[k]||["#8A94A6","#EEF1F4",String(k||"?").replace(/[^A-Za-z]/g,"").slice(0,2).toUpperCase()||"NA"];
+const CL={"SIPNSF":["#A99BE0","#EFECFB","SF"],"Feed & nutrition":["#7ED4C8","#E5F7F4","FN"],"Advisory":["#93BEE8","#EAF3FC","AD"],"Diagnostics":["#BFDAF2","#EEF5FC","DX"],"Insurance":["#C9C1F0","#F2F0FC","IN"],"Genetics":["#8B7BD4","#F2F0FC","GN"],"Input transfer":["#AFE6DE","#E9F8F5","IT"]};
+const FD=[{s:"crit",l:"Critical",h:"Research spend was cut by half",p:"Revised estimates fell from ₹240.00 L to ₹119.52 L, a 50.2% reduction. Research is now 1.4% of the ₹8,414 L total. On its own budget, this is no longer primarily a research-spending institute.",m:"Expenditure tells the same story: ₹199.86 L spent to 31 Dec 2024 against ₹99.21 L in 2025. The cut survives a basis switch, so it is not a timing effect. Meanwhile the total budget barely moved (−0.4%), which means research was specifically targeted or deprioritised, not swept up in an across-the-board reduction.",r:"AR2024 p.35 · AR2025 p.27",v:"budget"},{s:"crit",l:"Critical",h:"Pension has effectively matched the salary bill",p:"₹3,060 L against ₹3,104 L. Together they take ₹6,164 L of a ₹7,829 L revenue budget — 79%.",m:"The same ratio held in 2024 (₹3,010 L against ₹2,880 L = 78%). This is structural, not a spike. With only 109 of 175 posts filled, the pension bill reflects decades of a larger workforce. As retirements continue and recruitment stays frozen, this ratio will worsen. Research and operations are funded from what is left after both salary heads.",r:"AR2025 p.27 · same pattern AR2024",v:"budget"},{s:"high",l:"High",h:"Technical capacity is eroding behind a stable headcount",p:"Filled technical posts fell from 18 to 14 (−22%) while scientists rose 58 to 62 (+7%). Total unchanged at 109.",m:"Technical officers and assistants run the labs, hatcheries and field trials. Scientists design the experiments; they cannot substitute for the people who operate the equipment and manage the animals. The 54.8% vacancy rate in this group is the single most operationally consequential number in the two reports. Support staff are worse (73% vacant) but have been frozen for two consecutive years with no visible action.",r:"AR2024 p.36 · AR2025 p.28",v:"cadre"},{s:"high",l:"High",h:"Capital is being cut and still not spent",p:"The capital head fell 39% to ₹585 L, and utilisation to 31 Dec was 43.5%. Building works stood at 32%.",m:"Utilisation improved slightly on 2024's 40.2%, but against an allocation almost 40% smaller. The absolute capital spend fell from ₹386.16 L to ₹254.41 L. The office building works line (₹468.86 L RE, ₹151.03 L spent = 32.2%) accounts for the bulk of the gap. Nine months into the year, two-thirds of the building budget is unspent.",r:"AR2024 p.35 · AR2025 p.27",v:"budget"},{s:"high",l:"High",h:"Two revenue figures in the 2025 report do not agree",p:"Page 27 states revenue generated as ₹196.70 L. The Revenue Generated table on page 188 totals ₹121.62 L across seventeen engagements.",m:"The difference is ₹75.08 L and the report does not explain the scope difference. Possible explanations: the ₹196.70 L may include seed sales, analytical services, or other non-consultancy items not captured in the technology-transfer table. But until the institute clarifies, neither figure should be quoted externally. This dashboard uses the itemised ₹121.62 L because every row can be verified.",r:"AR2025 p.27 vs p.188",v:"revenue"},{s:"watch",l:"Watch",h:"Flagship yield figure moved down and is unreconciled",p:"SIPNSF was 34.7–49.7 t/ha in 2024 across twelve cycles. The 2025 report gives 18.93 and 22.0 t/ha.",m:"The 2024 figure came from tank-based cycles (FCR 0.97–1.23, survival 86.5–98.8%). The 2025 figure reports HDPE geomembrane-lined ponds at 134 and 117 shrimp/m². Both are legitimate results from different system configurations. Neither report reconciles them, and the public-facing number has halved. Anyone quoting SIPNSF yields externally needs to state the system type.",r:"AR2024 and AR2025 executive summaries",v:"findings"},{s:"watch",l:"Watch",h:"Consultancy income is concentrated in one technology",p:"Six of seventeen 2025 engagements were SIPNSF validations, worth ₹46.35 L — 38% of consultancy income.",m:"Feed and nutrition validation accounted for a further ₹32.50 L (27%). Two clusters make up 65% of commercial revenue. If SIPNSF adoption stalls or the tariff shock reduces farmer investment in premium systems, the commercialisation line loses more than a third of its base. Diversification of the revenue pipeline matters as much as diversification of the species portfolio.",r:"AR2025 p.188, revenue table",v:"revenue"},{s:"good",l:"Positive",h:"Consultancy revenue grew 22% in the sector's worst trade year",p:"₹100.04 L to ₹121.62 L across 17 engagements, in a year the effective US duty hit 58.26% and farm-gate fell below cost.",m:"Private firms (Sandhya, Kona Bay, AVT, Nutricape, Meghraj), state corporations (TAHDCO, GFCCA, Goa Fisheries), a national body (RGCA/MPEDA) and a general insurer (Bajaj Allianz) all paid for CIBA technology through the shock. This is evidence of market-validated utility, and it occurred while the institute's own research budget was being halved.",r:"AR2024 preface · AR2025 p.188",v:"revenue"},{s:"good",l:"Positive",h:"Insurance shows a complete research-to-market pathway",p:"Five insurance products developed with technical assistance in 2024, then a paid MoU with Bajaj Allianz and a dedicated project line in 2025.",m:"In a sector where farmers stock ponds on dealer credit linked to feed companies and processors, and a price crash leaves them facing bankruptcy, an insurable shrimp crop is a structural change. This is the most complete bench-to-market arc visible in the two reports: research → product development → industry partnership → revenue.",r:"AR2024 executive summary · AR2025 p.188",v:"revenue"},{s:"good",l:"Positive",h:"Portfolio breadth matches the sector's stated diversification hedge",p:"78 projects with genuine non-vannamei depth: seabass, milkfish, pearlspot, grey mullet, mud crab, blue swimmer crab, seaweed and ornamentals.",m:"India's shrimp exports are 87% L. vannamei and were, until August 2025, roughly half dependent on one buyer (the US). Both concentrations are strategic risks. The institute's portfolio addresses both: alternative species for production diversification and alternative market-quality work (traceability, food safety) for market diversification. Whether the portfolio is adequately resourced is a separate question — see the research budget finding.",r:"AR2025 project register, pp.29–34",v:"portfolio"}];
+const TRK=[{h:"Shrimp crop insurance",s:[{y:"2024",t:"Five insurance products developed with technical assistance to Oriental Insurance, AIC, Digisafe, TATA AIG and New India Assurance."},{y:"2025",t:"MoU with Bajaj Allianz General Insurance, ₹5.50 L booked. New institute project on innovative insurance models for aquaculture.",w:1}]},{h:"EHP therapeutic — Cura Gro+",s:[{y:"2024",t:"CIBA EHP Cura I field-evaluated across 74 farms and 169.5 ha in five states — TN, AP, Punjab, WB and Gujarat."},{y:"2025",t:"Cura Gro+ validated and disseminated nationally. Technology transferred to V.K. Aqua Feeds for ₹5.90 L.",w:1}]},{h:"Blue swimmer crab",s:[{y:"2024",t:"First-ever brackishwater seed production of Portunus reticulatus — the report's cover story. High hatchery survival, low cannibalism."},{y:"2025",t:"New institute project to standardise seed production and rearing protocol for commercialisation of Portunus sp.",w:1}]},{h:"Brackishwater seaweed",s:[{y:"2024",t:"Cultivation conditions optimised for Hypnea musciformis, Gelidiella acerosa and Gracilaria; farmer training at Muttukadu."},{y:"2025",t:"New project on seedling production and integration into crustacean farming systems; western-region seaweed assessment added.",w:1}]},{h:"Molecular diagnostics",s:[{y:"2024",t:"CRISPR-based, multiplex LAMP and quantitative real-time PCR platforms developed for rapid pathogen detection."},{y:"2025",t:"Multiplex real-time PCR kit for V. harveyi and V. campbellii transferred to RS PCR Labs for ₹2.36 L.",w:1}]},{h:"SIPNSF — yield unreconciled",s:[{y:"2024",t:"Reported 3.47–4.97 kg/m³ (34.7–49.7 t/ha) across 12 vannamei cycles in 90–104 days. FCR 0.97–1.23, survival 86.5–98.8%."},{y:"2025",t:"HDPE-lined ponds at 134 and 117 shrimp/m² produced 18.93 and 22.0 t/ha. Different system — the reports do not reconcile.",w:1}]}];
+const ISS=[{c:"var(--neg)",t:"2023 annual report not loaded",d:"Every comparison is two years wide. A trend needs three.",v:"method"},{c:"var(--amb)",t:"Revenue figures do not reconcile",d:"₹196.70 L on p.27 vs ₹121.62 L in the table. Difference ₹75.08 L.",v:"revenue"},{c:"var(--lavD)",t:"SIPNSF yield unreconciled",d:"34.7–49.7 t/ha (2024) vs 18.93–22.0 t/ha (2025).",v:"findings"}];
+const AWARDS=["Dr. T. Sathish Kumar — Dr. Hiralal Chaudhari Young Scientist Award 2025 (CIFE Mumbai)","Dr. Raymond Jani Angel — Dr. P.S.B.R. James Memorial Award, Best Poster (MECOS 4, CMFRI Kochi)","Dr. P. Ezhil Praveena — IAVP Best Women Veterinary Pathologists 2025 (IAVPCON25, Ranchi)","Dr. M. Makesh — Best Oral Presentation (12th International Symposium on Diseases in Asian Aquaculture, Chennai)","Dr. Subhendu Kumar Otta — Best Oral Presentation (12th ISDAA, Chennai)","Dr. P. Ezhil Praveena — IAVP Best Oral Presentation (Lab, Aquatic & Wild animal pathology, IAVPCON25)"];
+
+/* ═══════ state ═══════ */
+const S={v:"overview",b:"re",sev:"all",q:"",notes:[],hid:new Set(),sort:{k:4,d:-1},allEng:false,divI:0,rOpen:null};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const L=n=>n==null?"—":n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});
+const bn=()=>S.b==="re"?"Revised estimate":"Spent to 31 Dec";
+const vs=h=>h[S.b],tt=()=>TOT[S.b];
+const pc=(a,b)=>((b-a)/a*100);
+/* ═══ computed totals (recomputed live after a data refresh) ═══ */
+const SUM=a=>a.reduce((x,y)=>x+(+y||0),0);
+const cadTot=()=>{let s=0,f=0,v=0;CADFULL.forEach(r=>{s+=+r[1]||0;f+=+r[2]||0;v+=+r[3]||0});return{s,f,v,rate:s?(f/s*100):0,vrate:s?(v/s*100):0}};
+const projTot=()=>SUM(DIV.map(d=>d.p));
+const instTot=()=>SUM(DIV.map(d=>d.i));
+const extTot=()=>SUM(DIV.map(d=>d.e));
+const maxDiv=()=>Math.max(1,...DIV.map(d=>+d.p||0));
+const engTot=()=>ENG.reduce((x,e)=>x+(+e[4]||0),0);
+const engN=()=>ENG.length;
+const techGroup=()=>CAD.find(c=>/tech/i.test(c.g))||CAD[1]||{s:0,f:[0,0]};
+const dl=(p,inv)=>{if(Math.abs(p)<.05)return'<span class="dl fl">no change</span>';const g=inv?p<0:p>0;return`<span class="dl ${g?'up':'dn'}">${Math.abs(p).toFixed(1)}% ${p>0?'↑':'↓'}</span>`};
+const kpi=(ic,lab,val,delta,sub)=>`<div class="cd"><div class="ch">${ic?`<span class="ci">${ic}</span>`:''}<h3>${lab}</h3></div><div class="big num">${val}${delta||''}</div><div class="sub">${sub}</div></div>`;
+const MAILTO="mailto:director.ciba@icar.gov.in?subject="+encodeURIComponent("Request: ICAR-CIBA Annual Report 2023 and a revenue clarification")+"&body="+encodeURIComponent("Dear Sir/Madam,\n\nI am preparing a multi-year review of ICAR-CIBA's annual reports and would be grateful for help with two items.\n\n1. A copy of the Annual Report 2023. The 2024 and 2025 editions are available online but 2023 is not reachable.\n\n2. A clarification on revenue generated in 2025. Page 27 states Rs 196.70 lakh; the table on page 188 totals Rs 121.62 lakh across seventeen engagements. Could you confirm which figure to cite?\n\nThank you.\n\nKind regards,");
+
+/* ═══════ sidebar ═══════ */
+const VIEWS=[["","Review",[["overview","Overview","<rect x='3' y='3' width='7' height='9' rx='1.5'/><rect x='14' y='3' width='7' height='5' rx='1.5'/><rect x='14' y='12' width='7' height='9' rx='1.5'/><rect x='3' y='16' width='7' height='5' rx='1.5'/>",""],["budget","Budget","<path d='M12 3v18M8 7h6a3 3 0 010 6H8m0 0h7'/>",""],["cadre","Cadre","<circle cx='9' cy='8' r='3'/><path d='M3 20a6 6 0 0112 0M17 11a3 3 0 100-6M18 20a5 5 0 00-2-4'/>","66|w"],["portfolio","Portfolio","<path d='M4 19V9M10 19V5M16 19v-7M22 19H2'/>","78"],["findings","Findings","<path d='M12 9v4M12 17h.01'/><path d='M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z'/>","10"],["revenue","Engagements","<path d='M4 17l5-5 3 3 7-8'/><path d='M15 7h5v5'/>","17"],["progress","Progress","<path d='M12 8v8M8 12h8'/><circle cx='12' cy='12' r='9'/>","6"],["training","Training","<path d='M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z'/><path d='M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z'/>","38"],["context","Market","<path d='M12 2a10 10 0 100 20 10 10 0 000-20zM2 12h20M12 2a15 15 0 014 10 15 15 0 01-4 10 15 15 0 01-4-10A15 15 0 0112 2z'/>"," "],["research","Research","<path d='M4 19.5A2.5 2.5 0 016.5 17H20'/><path d='M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z'/><path d='M8 7h8M8 11h6'/>","5"]]],["","Sources",[["src25","Annual report 2025","<path d='M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z'/><path d='M14 3v5h5'/>",""],["src24","Annual report 2024","<path d='M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z'/><path d='M14 3v5h5'/>",""],["src23","Annual report 2023","<path d='M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z'/><path d='M14 3v5h5'/>","disabled"]]],["","Reference",[["method","Method notes","<circle cx='12' cy='12' r='9'/><path d='M12 16v-4M12 8h.01'/>",""],["log","Verification log","<path d='M21 12a9 9 0 11-6.2-8.6'/><path d='M21 4l-9 9-3-3'/>",""],["notes","My notes","<path d='M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z'/>","0|nc"]]]];
+function renderSidebar(){
+  let o='<div class="brand"><span class="mk">CB</span><b>CIBA</b></div>';
+  VIEWS.forEach(([,gl,items])=>{o+=`<div class="grp"><span class="lbl">${gl}</span>`;
+    items.forEach(([id,nm,path,pill])=>{
+      const dis=pill==="disabled";const [pv,pc]=pill.split("|");
+      o+=`<button class="nav${S.v===id?' on':''}" data-v="${id}"${dis?' disabled':''}><svg class="ic" viewBox="0 0 24 24">${path}</svg>${nm}`;
+      if(pv&&pv!=="disabled"&&pv!==" ")o+=`<span class="pill${pc==='w'?' w':''}${pc==='nc'?' nc':''}" ${pc==='nc'?'id="nCnt"':''}>${pv}</span>`;
+      o+=`</button>`;});o+='</div>';});
+  o+=`<div class="foot"><div class="team"><span class="av">AR</span><div><small>Comparison</small><b>2024 → 2025</b></div></div><button class="bout" id="req23">Request 2023 report</button></div>`;
+  $(".side").innerHTML=o;
+  $$(".nav[data-v]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.v)));
+  const r=$("#req23");if(r)r.onclick=()=>location.href=MAILTO;
+}
+renderSidebar();
+
+/* ═══════ popovers ═══════ */
+function closePops(ex){$$(".pop").forEach(p=>{if(p!==ex)p.classList.add("hide")});}
+document.addEventListener("click",e=>{if(!e.target.closest(".pop,.ibtn,#basisBtn,#filtBtn"))closePops()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePops();$("#q").blur()}if(e.key==="/"&&document.activeElement!==$("#q")){e.preventDefault();$("#q").focus()}});
+const tog=(b,p)=>b.addEventListener("click",e=>{e.stopPropagation();const w=p.classList.contains("hide");closePops();p.classList.toggle("hide",!w)});
+tog($("#basisBtn"),$("#basisPop"));tog($("#filtBtn"),$("#filtPop"));
+
+/* bell */
+$("#bellPop").innerHTML=`<h5>Open issues · ${ISS.length}</h5>`+ISS.map((i,n)=>`<button data-i="${n}" style="display:flex;gap:10px;align-items:flex-start;padding:10px"><i style="width:8px;height:8px;border-radius:50%;background:${i.c};flex:none;margin-top:6px"></i><span style="flex:1"><b style="display:block;font-size:13.5px;color:var(--ink);font-weight:500">${i.t}</b><span style="font-size:12.5px;color:var(--ink2)">${i.d}</span></span></button>`).join("");
+tog($("#bellBtn"),$("#bellPop"));
+$("#bellPop").addEventListener("click",e=>{const b=e.target.closest("button[data-i]");if(b){closePops();go(ISS[+b.dataset.i].v)}});
+
+/* add note */
+tog($("#addBtn"),$("#addPop"));
+$("#addPop").addEventListener("click",e=>e.stopPropagation());
+$("#nSave").addEventListener("click",()=>{const v=$("#nTxt").value.trim();if(!v)return;S.notes.unshift({t:v,d:new Date().toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"})});$("#nTxt").value="";const nc=document.getElementById("nCnt");if(nc)nc.textContent=S.notes.length;closePops();go("notes")});
+
+/* basis */
+$("#basisPop").addEventListener("click",e=>{const b=e.target.closest("button[data-b]");if(!b)return;S.b=b.dataset.b;$$("#basisPop button").forEach(x=>x.classList.toggle("on",x===b));$("#basisL").textContent=bn();closePops();render()});
+/* filter */
+$("#filtPop").addEventListener("click",e=>{const b=e.target.closest("button[data-s]");if(!b)return;S.sev=b.dataset.s;$$("#filtPop button").forEach(x=>x.classList.toggle("on",x===b));const nm=b.textContent.replace("✓","").trim();$("#filtL").textContent=S.sev==="all"?"Filter":nm;$("#filtBtn").classList.toggle("act",S.sev!=="all");closePops();if(S.v!=="findings")go("findings");else render()});
+/* search */
+$("#q").addEventListener("input",e=>{S.q=e.target.value.trim();if(S.q)S.v="search";else if(S.v==="search")S.v="overview";render()});
+/* export */
+function csv(rows,name){const b=new Blob([rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(",")).join("\n")],{type:"text/csv;charset=utf-8"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;a.click();URL.revokeObjectURL(a.href)}
+function doExport(){
+  const b=bn();
+  if(S.v==="cadre")return csv([["Post","Sanctioned","Filled","Vacant"],...CADFULL],"ciba-cadre.csv");
+  if(S.v==="portfolio")return csv([["Division","Code","Projects","Institute","External"],...DIV.map(d=>[d.n,d.ab,d.p,d.i,d.e])],"ciba-portfolio.csv");
+  if(S.v==="revenue")return csv([["No","Service","Counterparty","Cluster","Amount"],...ENG],"ciba-engagements.csv");
+  if(S.v==="findings")return csv([["Severity","Finding","Detail","Evidence","Reference"],...FD.map(f=>[f.l,f.h,f.p,f.m,f.r])],"ciba-findings.csv");
+  if(S.v==="notes")return csv([["Note","Added"],...S.notes.map(n=>[n.t,n.d])],"ciba-notes.csv");
+  if(S.v==="training")return csv([["Metric","Value"],["Programmes conducted","38"],["Total participants","~1,728"],["TSP spent","₹143.04 L"],["SCSP spent","₹259.97 L"],["Awards","6"]],"ciba-training.csv");
+  return csv([["Head",`2024 (${b})`,`2025 (${b})`,"Change %"],...H.map(h=>[h.n,vs(h)[0],vs(h)[1],pc(vs(h)[0],vs(h)[1]).toFixed(1)]),["TOTAL",tt()[0],tt()[1],pc(tt()[0],tt()[1]).toFixed(1)]],"ciba-budget.csv");
+}
+$("#expBtn").addEventListener("click",doExport);
+
+/* ═══════════════════════ LIVE DATA REFRESH ═══════════════════════
+   The dashboard reads its numbers from a workbook with these sheets:
+     Budget       — Head | RE 2024 | RE 2025 | Exp 2024 | Exp 2025 | Colour   (+ a TOTAL row)
+     Cadre groups — Group | Sanctioned | Filled 2024 | Filled 2025 | Description
+     Cadre posts  — Post | Sanctioned | Filled | Vacant
+     Divisions    — Code | Name | Projects | Institute | External | Colour | Description | PIs
+     Engagements  — No | Service | Counterparty | Cluster | Amount (L)
+   "Export .xlsx" writes exactly this layout, so an exported file always
+   refreshes cleanly. Edit the sheet, save it, click Refresh, pick the file. */
+let toastT;
+function toast(kind,msg){const t=$("#toast");if(!t)return;const ico=kind==="err"?'<svg viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>':kind==="ok"?'<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>':'';t.className="toast "+(kind||"")+" show";t.innerHTML=ico+"<span>"+msg+"</span>";clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),kind==="err"?8000:5000);}
+
+function buildWB(){
+  const wb=XLSX.utils.book_new();
+  const add=(name,aoa)=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),name);
+  add("Budget",[["Head","RE 2024","RE 2025","Exp 2024","Exp 2025","Colour"],...H.map(h=>[h.n,h.re[0],h.re[1],h.ex[0],h.ex[1],h.c]),["TOTAL",TOT.re[0],TOT.re[1],TOT.ex[0],TOT.ex[1],""]]);
+  add("Cadre groups",[["Group","Sanctioned","Filled 2024","Filled 2025","Description"],...CAD.map(c=>[c.g,c.s,c.f[0],c.f[1],c.d])]);
+  add("Cadre posts",[["Post","Sanctioned","Filled","Vacant"],...CADFULL.map(r=>[r[0],r[1],r[2],r[3]])]);
+  add("Divisions",[["Code","Name","Projects","Institute","External","Colour","Description","PIs"],...DIV.map(d=>[d.ab,d.n,d.p,d.i,d.e,d.c,d.desc,(d.pis||[]).join(" | ")])]);
+  add("Engagements",[["No","Service","Counterparty","Cluster","Amount (L)"],...ENG.map(e=>[e[0],e[1],e[2],e[3],e[4]])]);
+  return wb;
+}
+function exportXlsx(){try{XLSX.writeFile(buildWB(),"CIBA-Executive-Data-Sheet.xlsx");toast("ok","Data spreadsheet exported. Edit any value, save, then click Refresh and pick the file.");}catch(e){toast("err","Export failed: "+(e.message||e));}}
+
+function applyWorkbook(wb){
+  const applied=[],warnings=[];
+  const num=x=>{if(x==null||x==="")return 0;const n=parseFloat(String(x).replace(/[₹,\s]/g,""));return isNaN(n)?0:n;};
+  const names={};Object.keys(wb.Sheets||{}).forEach(n=>names[n.toLowerCase().replace(/[_\s]+/g," ").trim()]=n);
+  const rows=(...cands)=>{for(const cc of cands){const w=wb.Sheets[names[cc]];if(w)return XLSX.utils.sheet_to_json(w,{header:1,blankrows:false}).slice(1).filter(r=>r&&r.some(c=>c!==""&&c!=null));}return null;};
+  // Budget
+  const bud=rows("budget");
+  if(bud){const heads=[];let tot=null;bud.forEach(r=>{const nm=String(r[0]||"").trim();if(!nm)return;const re=[num(r[1]),num(r[2])],ex=[num(r[3]),num(r[4])];if(/^total$/i.test(nm)){tot={re,ex};}else{const prev=H.find(h=>h.n.toLowerCase()===nm.toLowerCase());heads.push({n:nm,c:(r[5]&&String(r[5]).trim())||(prev&&prev.c)||"#A99BE0",re,ex});}});if(heads.length){H=heads;applied.push("Budget ("+heads.length+" heads)");}if(tot)TOT=tot;else warnings.push("no TOTAL row in Budget — kept previous total");}
+  else warnings.push("Budget sheet not found");
+  // Cadre groups
+  const cg=rows("cadre groups","cadregroups");
+  if(cg){const arr=[];cg.forEach(r=>{const g=String(r[0]||"").trim();if(!g)return;const prev=CAD.find(c=>c.g.toLowerCase()===g.toLowerCase());arr.push({g,s:num(r[1]),f:[num(r[2]),num(r[3])],d:(r[4]!=null&&String(r[4]).trim())||(prev&&prev.d)||""});});if(arr.length){CAD=arr;applied.push("Cadre groups ("+arr.length+")");}}
+  // Cadre posts
+  const cp=rows("cadre posts","cadreposts","cadre");
+  if(cp){const arr=[];cp.forEach(r=>{if(r[0]==null||String(r[0]).trim()==="")return;arr.push([String(r[0]),num(r[1]),num(r[2]),num(r[3])]);});if(arr.length){CADFULL=arr;applied.push("Cadre posts ("+arr.length+")");}}
+  // Divisions
+  const dv=rows("divisions","division");
+  if(dv){const arr=[];dv.forEach(r=>{const ab=String(r[0]||"").trim();if(!ab)return;const prev=DIV.find(d=>d.ab.toLowerCase()===ab.toLowerCase());arr.push({ab,n:String(r[1]||(prev&&prev.n)||ab),p:num(r[2]),i:num(r[3]),e:num(r[4]),c:(r[5]&&String(r[5]).trim())||(prev&&prev.c)||"#A99BE0",desc:(r[6]!=null&&String(r[6]).trim())||(prev&&prev.desc)||"",pis:(r[7]!=null&&String(r[7]).trim())?String(r[7]).split("|").map(s=>s.trim()).filter(Boolean):(prev&&prev.pis)||[]});});if(arr.length){DIV=arr;applied.push("Divisions ("+arr.length+")");}}
+  else warnings.push("Divisions sheet not found");
+  // Engagements
+  const en=rows("engagements","engagement","revenue");
+  if(en){const arr=[];en.forEach(r=>{const sv=String(r[1]||"").trim(),cp2=String(r[2]||"").trim();if(!sv&&!cp2)return;arr.push([num(r[0])||arr.length+1,sv,cp2,String(r[3]||"").trim(),num(r[4])]);});if(arr.length){ENG=arr;applied.push("Engagements ("+arr.length+")");}}
+  else warnings.push("Engagements sheet not found");
+  return{applied,warnings};
+}
+
+function loadFile(file){
+  if(!file)return;
+  const ic=$("#refBtn")&&$("#refBtn").querySelector("svg");if(ic)ic.classList.add("spin");
+  const rd=new FileReader();
+  rd.onload=e=>{
+    try{
+      const wb=XLSX.read(new Uint8Array(e.target.result),{type:"array"});
+      const {applied,warnings}=applyWorkbook(wb);
+      if(ic)ic.classList.remove("spin");
+      if(!applied.length){toast("err","No recognised sheets found. Expected: Budget, Cadre groups, Cadre posts, Divisions, Engagements. Use “Export .xlsx” for a correctly-formatted file.");return;}
+      render();renderSidebar();
+      const ds=$("#dsInfo");if(ds)ds.textContent="Refreshed "+new Date().toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})+" · "+(file.name||"spreadsheet");
+      toast("ok","Refreshed from "+(file.name||"spreadsheet")+". Loaded "+applied.join(", ")+(warnings.length?". Note: "+warnings.join("; ")+".":""));
+    }catch(err){if(ic)ic.classList.remove("spin");toast("err","Could not read the spreadsheet: "+(err.message||err));}
+  };
+  rd.onerror=()=>{if(ic)ic.classList.remove("spin");toast("err","Failed to read the file.");};
+  rd.readAsArrayBuffer(file);
+}
+
+async function refreshFromFile(){
+  if(window.showOpenFilePicker){
+    let handle;
+    try{[handle]=await window.showOpenFilePicker({types:[{description:"Excel spreadsheet",accept:{"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet":[".xlsx"],"application/vnd.ms-excel":[".xls"]}}]});}
+    catch(e){if(e&&e.name==="AbortError")return;$("#xlsInput").click();return;}
+    try{loadFile(await handle.getFile());}catch(e){toast("err","Could not open the file: "+(e.message||e));}
+  }else{$("#xlsInput").click();}
+}
+$("#refBtn").addEventListener("click",refreshFromFile);
+$("#xlsBtn").addEventListener("click",exportXlsx);
+$("#xlsInput").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";loadFile(f);});
+
+/* mobile hamburger */
+$("#hamBtn").addEventListener("click",()=>{const s=$("#sidebar");s.style.display=s.style.display==="flex"?"none":"flex";s.style.position="fixed";s.style.zIndex="80";s.style.top="0";s.style.left="0";s.style.height="100vh";s.style.width="246px"});
+
+/* ═══════ router ═══════ */
+const TI={overview:["Overview","Two-year comparison · 2024 against 2025"],budget:["Budget","All heads compared on a like-for-like basis"],cadre:["Cadre","Sanctioned, filled and vacant posts, 2024 against 2025"],portfolio:["Portfolio","78 projects across five divisions and two centres"],findings:["Findings","What a two-year comparison reveals"],revenue:["Engagements","17 paid consultancies and technology transfers, 2025"],progress:["Progress tracked","Where a 2024 result has a documented 2025 successor"],training:["Training & outreach","38 programmes, approximately 1,728 participants, six awards"],context:["Market conditions","The sector CIBA serves, in the year it served it"],research:["Research","Division-wise research areas, projects, labs and teams"],src25:["Annual report 2025","Extracted content and known gaps"],src24:["Annual report 2024","Extracted content and known gaps"],src23:["Annual report 2023","Not loaded"],method:["Method notes","How these numbers were produced"],log:["Verification log","Checks run against the source documents"],notes:["My notes","Review notes added in this session"],search:["Search","Results across all loaded views"]};
+function go(v){S.v=v;if(v!=="search"){S.q="";$("#q").value=""}if(v!=="research")S.rOpen=null;render();renderSidebar();window.scrollTo({top:0,behavior:"smooth"})}
+
+/* ═══════ cluster helper ═══════ */
+function clusters(){const m={};ENG.forEach(([,,, c,v])=>{m[c]=m[c]||{d:0,v:0};m[c].d++;m[c].v+=v});return Object.entries(m).sort((a,b)=>b[1].v-a[1].v)}
+function clusterRows(){const _et=engTot();return clusters().map(([k,o])=>{const [c,bg,ab]=CLU(k),p=_et?o.v/_et*100:0;return`<tr><td><div class="ap"><span class="ic2" style="background:${CLU(k)[1]};color:${CLU(k)[0]}">${CLU(k)[2]}</span>${k}</div></td><td class="ty">${o.d}</td><td><div class="rate"><div class="tr"><div class="fl" style="width:${p}%;background:${c}"></div></div><span class="num" style="color:var(--ink2);font-size:12.5px">${p.toFixed(0)}%</span></div></td><td class="am num">₹${o.v.toFixed(2)} L</td></tr>`}).join("")}
+
+/* ═══════ find card ═══════ */
+function fc(f,i){return`<button class="fd ${f.s}" data-fd="${i}"><div class="lv">${f.l}</div><h4>${f.h}</h4><p>${f.p}</p><div class="more">${f.m}</div><div class="ref">${f.r}<span class="ex">Expand ↗</span></div></button>`}
+
+/* ═══════ VIEWS ═══════ */
+function vOverview(){
+  const R=H[5],C=H[2];
+  return`<div class="kpis">${kpi('','Total budget · '+bn(),`<span class="u">₹</span>${L(tt()[1])}<span class="u"> L</span>`,dl(pc(tt()[0],tt()[1])),`2024 was ₹${L(tt()[0])} L`)}${kpi('','Research expenses',`<span class="u">₹</span>${L(vs(R)[1])}<span class="u"> L</span>`,dl(pc(vs(R)[0],vs(R)[1])),`Now ${(vs(R)[1]/tt()[1]*100).toFixed(1)}% of budget`)}${kpi('','Capital utilised','43.5<span class="u" style="font-size:20px">%</span>',dl(3.3),`₹254.41 L of ₹585 L to 31 Dec`)}${kpi('','Consultancy revenue',`<span class="u">₹</span>121.62<span class="u"> L</span>`,dl(21.6),'17 paid engagements')}</div>
+<div class="g2"><div class="cd"><div class="ch"><h3>Budget composition · ${bn()}</h3><div class="r"><button class="mn" data-go="budget">Detail →</button></div></div><div class="big num"><span class="u">₹</span>${L(tt()[1])}<span class="u"> L</span></div><div class="sub">Click a head in the legend to isolate it.</div><div class="stwrap"><svg class="ribs" id="ribs" preserveAspectRatio="none"></svg><div class="cols" id="cols"></div></div><div class="leg" id="leg"></div></div>
+<div class="cd"><div class="ch"><h3>Filled posts</h3><div class="r"><button class="mn" data-go="cadre">Detail →</button></div></div><div class="big num">${cadTot().f}<span class="u" style="font-size:17px"> of ${cadTot().s}</span><span class="dl fl">no change</span></div><div class="sub">Hover a group for detail. Click to open the full view.</div><div class="bars" id="bars"></div><div class="sub" id="barN">Technical posts fell from 18 to 14 while scientists rose 58 to 62.</div></div></div>
+<div class="g3"><div class="cd"><div class="ch"><h3>Portfolio</h3><div class="r"><button class="mn" data-go="portfolio">Detail →</button></div></div><div class="splits"><div class="sp"><div class="k">Divisions</div><div class="v num">5</div></div><div class="sp"><div class="k">Centres</div><div class="v num">2</div></div><div class="sp"><div class="k">Projects</div><div class="v num">${projTot()}</div></div></div><div class="dnwrap"><canvas id="donut"></canvas><div class="dnmid"><div><b class="num">${projTot()}</b><small>projects</small></div></div></div></div>
+<div class="cd"><div class="ch"><h3>Engagements by cluster</h3><button class="mn" data-go="revenue" style="margin-left:auto">All 17 →</button></div><div class="tw"><table class="tbl"><thead><tr><th>Cluster</th><th>Deals</th><th>Share</th><th style="text-align:right">Value</th></tr></thead><tbody>${clusterRows()}</tbody></table></div><div class="sub" style="margin-top:14px">38% of income rests on one system.</div></div></div>
+<h2 class="sec">Findings <span class="c">${FD.length} open</span></h2><div class="fds">${FD.map(fc).join("")}</div>
+<h2 class="sec">Market conditions</h2><div class="kpis" style="margin-bottom:0">${kpi('','Marine exports FY 25–26','₹72,326 <span class="u">cr</span>','','A record year despite the shock')}${kpi('','Frozen shrimp share','₹47,973 <span class="u">cr</span>','','Two-thirds of the total')}${kpi('','Effective US duty','<span style="color:var(--neg)">58.26</span><span class="u">%</span>','','From August 2025')}${kpi('','Farm-gate per kg','₹250–365','','Against ~₹275 production cost')}</div>`}
+
+function vBudget(){
+  const rows=H.map(h=>{const[a,b]=vs(h),p=pc(a,b);return`<tr><td><div class="ap"><span class="ic2" style="background:${h.c}22;color:${h.c}">■</span>${h.n}</div></td><td class="num ty">₹${L(a)} L</td><td class="num" style="font-weight:600">₹${L(b)} L</td><td><div class="rate"><div class="tr"><div class="fl" style="width:${Math.min(100,b/tt()[1]*100*3)}%;background:${h.c}"></div></div><span class="num" style="font-size:12.5px;color:var(--ink2)">${(b/tt()[1]*100).toFixed(1)}%</span></div></td><td class="am num" style="color:${Math.abs(p)<.5?'var(--ink2)':(p>0?'var(--pos)':'var(--neg)')}">${p>0?'+':''}${p.toFixed(1)}%</td></tr>`}).join("")+`<tr class="gr"><td>TOTAL</td><td class="num ty">₹${L(tt()[0])} L</td><td class="num">₹${L(tt()[1])} L</td><td></td><td class="am num">${pc(tt()[0],tt()[1])>0?'+':''}${pc(tt()[0],tt()[1]).toFixed(1)}%</td></tr>`;
+  const pn=vs(H[0])[1],sl=vs(H[1])[1];
+  return`<div class="kpis">${kpi('','Total',`<span class="u">₹</span>${L(tt()[1])}<span class="u"> L</span>`,dl(pc(tt()[0],tt()[1])),bn())}${kpi('','Salaries + pension',`<span class="u">₹</span>${L(pn+sl)}<span class="u"> L</span>`,'',`${((pn+sl)/tt()[1]*100).toFixed(0)}% of total`)}${kpi('','Research share',`${(vs(H[5])[1]/tt()[1]*100).toFixed(2)}<span class="u" style="font-size:20px">%</span>`,dl(pc(vs(H[5])[0]/tt()[0]*100,vs(H[5])[1]/tt()[1]*100)),'Of total budget')}${kpi('','Capital utilisation','43.5<span class="u" style="font-size:20px">%</span>',dl(3.3),'₹254.41 L of ₹585 L')}</div>
+<div class="cd" style="margin-bottom:14px"><div class="ch"><h3>All heads · ${bn()}</h3></div><div class="tw"><table class="tbl"><thead><tr><th>Head</th><th>2024</th><th>2025</th><th>Share of 2025</th><th style="text-align:right">Change</th></tr></thead><tbody>${rows}</tbody></table></div></div>
+<div class="g22"><div class="cd"><div class="ch"><h3>TSP and SCSP, 2025</h3></div><div class="splits"><div class="sp"><div class="k">TSP spent</div><div class="v num">₹143.04 L</div></div><div class="sp"><div class="k">SCSP spent</div><div class="v num">₹259.97 L</div></div><div class="sp"><div class="k">Combined</div><div class="v num">₹403.01 L</div></div></div><div class="sub">The two reports book TSP and SCSP under different heads. In 2024 they were separate revenue lines (₹125.00 L and ₹200.00 L RE); in 2025 they sit inside Miscellaneous Expenses (₹155.00 L and ₹277.00 L). This table is shown separately to avoid distorting the head-by-head comparison.</div></div>
+<div class="cd"><div class="ch"><h3>Capital breakdown, 2025</h3></div><div class="splits"><div class="sp"><div class="k">Total RE</div><div class="v num">₹585 L</div></div><div class="sp"><div class="k">Building works</div><div class="v num">₹468.86 L</div></div><div class="sp"><div class="k">Building spent</div><div class="v num">₹151.03 L</div></div><div class="sp"><div class="k">Utilisation</div><div class="v num">32.2%</div></div></div><div class="sub">Office building works account for 80% of the capital allocation and are the main drag on the utilisation rate. Equipment and other capital items are a smaller share and are spent at a higher rate.</div></div></div>`}
+
+function vCadre(){
+  const rows=CADFULL.map(([n,s,f,v])=>`<tr><td>${n}</td><td class="num ty">${s}</td><td class="num" style="font-weight:600">${f}</td><td class="num" style="color:${v>0?'var(--neg)':'var(--ink2)'}">${v}</td><td><div class="rate"><div class="tr"><div class="fl" style="width:${s?f/s*100:0}%;background:${v>s*.3?'var(--neg)':'var(--lav)'}"></div></div><span class="num" style="font-size:12.5px;color:var(--ink2)">${s?(f/s*100).toFixed(0):0}%</span></div></td></tr>`).join("")+`<tr class="gr"><td>Total</td><td class="num">${cadTot().s}</td><td class="num">${cadTot().f}</td><td class="num">${cadTot().v}</td><td class="am">${cadTot().rate.toFixed(1)}%</td></tr>`;
+  const _ct=cadTot(),_tg=techGroup();
+  return`<div class="kpis">${kpi('','Sanctioned',`${_ct.s}`,'','Unchanged across both years')}${kpi('','Filled',`${_ct.f}`,'<span class="dl fl">no change</span>',`${_ct.rate.toFixed(1)}% of sanctioned`)}${kpi('','Vacant',`${_ct.v}`,'<span class="dl fl">no change</span>',`${_ct.vrate.toFixed(1)}% vacancy rate`)}${kpi('','Technical filled',`${_tg.f[1]}`,`<span class="dl dn">${Math.abs(_tg.f[1]-_tg.f[0])} posts ↓</span>`,`Of ${_tg.s} sanctioned · ${(100-_tg.f[1]/_tg.s*100).toFixed(1)}% vacant`)}</div>
+<div class="cd" style="margin-bottom:14px"><div class="ch"><h3>By group, 2024 against 2025</h3></div><div class="tw"><table class="tbl"><thead><tr><th>Group</th><th>Sanctioned</th><th>Filled 2024</th><th>Filled 2025</th><th>Fill rate</th><th style="text-align:right">Move</th></tr></thead><tbody>${CAD.map(c=>{const m=c.f[1]-c.f[0];return`<tr><td><div style="font-weight:500">${c.g}</div><div style="font-size:12px;color:var(--ink3)">${c.d}</div></td><td class="num ty">${c.s}</td><td class="num ty">${c.f[0]}</td><td class="num" style="font-weight:600">${c.f[1]}</td><td><div class="rate"><div class="tr"><div class="fl" style="width:${c.f[1]/c.s*100}%;background:${m<0?'var(--neg)':'var(--lav)'}"></div></div><span class="num" style="font-size:12.5px;color:var(--ink2)">${(c.f[1]/c.s*100).toFixed(0)}%</span></div></td><td class="am num" style="color:${m<0?'var(--neg)':m>0?'var(--pos)':'var(--ink2)'}">${m>0?'+':''}${m||'—'}</td></tr>`}).join("")}</tbody></table></div></div>
+<div class="cd"><div class="ch"><h3>Full 2025 position by post</h3></div><div class="tw"><table class="tbl"><thead><tr><th>Post</th><th>Sanctioned</th><th>Filled</th><th>Vacant</th><th>Fill rate</th></tr></thead><tbody>${rows}</tbody></table></div><div class="sub" style="margin-top:14px">Only the 2025 report publishes post-level granularity; the 2024 report gives group totals.</div></div>`}
+
+function vPortfolio(){
+  const _pt=projTot(),_it=instTot(),_et=extTot(),_mx=DIV.reduce((a,b)=>b.p>a.p?b:a,DIV[0]);
+  return`<div class="kpis">${kpi('','Projects',`${_pt}`,'','Five divisions, two centres')}${kpi('','Institute funded',`${_it}`,'',`${_pt?(_it/_pt*100).toFixed(0):0}% of portfolio`)}${kpi('','Externally funded',`${_et}`,'',`${_pt?(_et/_pt*100).toFixed(0):0}% of portfolio`)}${kpi('','Largest unit',`${_mx.p}`,'',_mx.n)}</div>
+<div class="g3"><div class="cd"><div class="ch"><h3>Share by unit</h3></div><div class="dnwrap" style="height:250px"><canvas id="donut"></canvas><div class="dnmid"><div><b class="num">${_pt}</b><small>projects</small></div></div></div></div>
+<div class="cd"><div class="ch"><h3>All units</h3></div><div class="tw"><table class="tbl"><thead><tr><th>Unit</th><th>Institute</th><th>External</th><th>Share</th><th style="text-align:right">Projects</th></tr></thead><tbody>${DIV.map(d=>`<tr style="cursor:pointer" data-div="${d.ab}"><td><div class="ap"><span class="ic2" style="background:${d.c}33;color:${d.c}">${d.ab.slice(0,2)}</span><div><div>${d.n}</div><div style="font-size:12px;color:var(--ink3)">${d.ab}</div></div></div></td><td class="num ty">${d.i}</td><td class="num ty">${d.e}</td><td><div class="rate"><div class="tr"><div class="fl" style="width:${d.p/maxDiv()*100}%;background:${d.c}"></div></div><span class="num" style="font-size:12.5px;color:var(--ink2)">${(d.p/_pt*100).toFixed(0)}%</span></div></td><td class="am num">${d.p}</td></tr>`).join("")}</tbody></table></div></div></div>
+<h2 class="sec">Division details</h2>
+<div class="cd" id="divDetail">${divDetail(0)}</div>`}
+
+function divDetail(i){
+  const d=DIV[i];
+  return`<div class="ch"><h3 style="color:var(--ink)">${d.n}</h3><span style="font-size:13px;color:var(--ink2);margin-left:auto">${d.ab} · ${d.p} projects</span></div>
+<div class="splits"><div class="sp"><div class="k">Institute funded</div><div class="v num">${d.i}</div></div><div class="sp"><div class="k">Externally funded</div><div class="v num">${d.e}</div></div><div class="sp"><div class="k">Share of portfolio</div><div class="v num">${(d.p/projTot()*100).toFixed(0)}%</div></div></div>
+<p style="color:var(--ink2);line-height:1.65;margin:0 0 16px;max-width:78ch">${d.desc}</p>
+<h4 style="font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:8px">Principal investigators and project leads</h4>
+<ul style="margin:0;padding-left:18px">${d.pis.map(p=>`<li style="margin-bottom:5px;font-size:14px;color:var(--ink2);line-height:1.55">${p}</li>`).join("")}</ul>`}
+
+function vFindings(){
+  const list=FD.filter(f=>S.sev==="all"||f.s===S.sev);
+  if(!list.length)return`<div class="cd"><div class="empty"><b>Nothing at this severity</b>Change the filter to see the rest.</div></div>`;
+  return`<div class="fds">${list.map((f,i)=>fc(f,FD.indexOf(f))).join("")}</div><div class="sub" style="margin-top:16px">Showing ${list.length} of ${FD.length}. Click any card to expand the supporting detail and evidence.</div>`}
+
+function vRevenue(){
+  const s=S.sort,sorted=[...ENG].sort((a,b)=>{const x=a[s.k],y=b[s.k];return(typeof x==="number"?x-y:String(x).localeCompare(String(y)))*s.d});
+  const th=(k,n,r)=>`<th data-sk="${k}" class="${s.k===k?'srt':''}" ${r?'style="text-align:right"':''}>${n} <span class="ar">${s.d>0?'▲':'▼'}</span></th>`;
+  const _et=engTot(),_big=ENG.reduce((a,b)=>b[4]>a[4]?b:a,ENG[0]),_amts=ENG.map(e=>+e[4]).sort((a,b)=>a-b),_med=_amts.length?_amts[Math.floor((_amts.length-1)/2)]:0;
+  return`<div class="kpis">${kpi('','Total booked',`<span class="u">₹</span>${_et.toFixed(2)}<span class="u"> L</span>`,dl(21.6),`Across ${engN()} engagements`)}${kpi('','Largest deal',`<span class="u">₹</span>${(+_big[4]).toFixed(2)}<span class="u"> L</span>`,'',`${_big[2]} · ${_big[3]}`)}${kpi('','SIPNSF share',`${_et?(SUM(ENG.filter(e=>e[3]==='SIPNSF').map(e=>e[4]))/_et*100).toFixed(0):0}<span class="u" style="font-size:20px">%</span>`,'',`${ENG.filter(e=>e[3]==='SIPNSF').length} deals, ₹${SUM(ENG.filter(e=>e[3]==='SIPNSF').map(e=>e[4])).toFixed(2)} L`)}${kpi('','Median deal',`<span class="u">₹</span>${_med.toFixed(2)}<span class="u"> L</span>`,'',`Range ₹${(+_amts[0]).toFixed(2)} to ₹${(+_amts[_amts.length-1]).toFixed(2)} L`)}</div>
+<div class="ntc"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><div>Page 27 states ₹196.70 L. This table totals ₹${_et.toFixed(2)} L. The ₹${(196.70-_et).toFixed(2)} L gap is unexplained.</div></div>
+<div class="g3"><div class="cd"><div class="ch"><h3>By cluster</h3></div><div class="tw"><table class="tbl"><thead><tr><th>Cluster</th><th>Deals</th><th>Share</th><th style="text-align:right">Value</th></tr></thead><tbody>${clusterRows()}</tbody></table></div></div>
+<div class="cd"><div class="ch"><h3>All ${engN()} engagements</h3></div><div class="tw"><table class="tbl"><thead><tr>${th(1,"Service")}${th(2,"Counterparty")}${th(3,"Cluster")}${th(4,"Amount",1)}</tr></thead><tbody>${sorted.map(([n,sv,cp,cl,v])=>{const[c,bg,ab]=CLU(cl);return`<tr><td><div class="ap"><span class="ic2" style="background:${bg};color:${c}">${ab}</span>${sv}</div></td><td class="ty">${cp}</td><td class="ty">${cl}</td><td class="am num">₹${(+v).toFixed(2)} L</td></tr>`}).join("")}<tr class="gr"><td>Total</td><td></td><td></td><td class="am num">₹${_et.toFixed(2)} L</td></tr></tbody></table></div><div class="sub" style="margin-top:14px">Click a column heading to sort.</div></div></div>`}
+
+function vProgress(){
+  return`<div class="trks">${TRK.map(t=>`<div class="trk"><h4>${t.h}</h4><div class="rail">${t.s.map(s=>`<div class="stp ${s.w?'now':''}"><div class="yt">${s.y}</div><div class="tx">${s.t}</div></div>`).join("")}</div></div>`).join("")}</div>
+<div class="sub" style="margin-top:16px">Six programme lines where a 2024 result has a documented 2025 successor. The solid dot marks the most recent year.</div>`}
+
+function vTraining(){
+  return`<div class="kpis">${kpi('','Programmes conducted','38','','January to December 2025')}${kpi('','Total participants','~1,728','','Across all programmes')}${kpi('','TSP + SCSP spent',`<span class="u">₹</span>403.01<span class="u"> L</span>`,'','TSP ₹143.04 L + SCSP ₹259.97 L')}${kpi('','Awards','6','','National and international recognition')}</div>
+<div class="g22"><div class="cd"><div class="ch"><h3>Training highlights</h3></div><div class="sub" style="margin-top:0">Programmes ranged from 1-day awareness camps (50–150 participants) to multi-week technical courses (11–40 participants). Five multi-week programmes were run for Odisha under the Resilient and Sustainable Development banner. The largest single event drew 150 participants — seabass nursery rearing awareness for SC families in Mayiladuthurai. SC/ST-focused programmes accounted for a significant share of the training portfolio.</div></div>
+<div class="cd"><div class="ch"><h3>Awards and recognitions, 2025</h3></div><ul style="margin:0;padding-left:18px">${AWARDS.map(a=>`<li style="margin-bottom:8px;font-size:14px;color:var(--ink2);line-height:1.55">${a}</li>`).join("")}</ul></div></div>
+<div class="cd"><div class="ch"><h3>SC/ST outreach</h3></div>
+<div class="splits"><div class="sp"><div class="k">SCSP allocation</div><div class="v num">₹277 L</div></div><div class="sp"><div class="k">SCSP spent</div><div class="v num">₹259.97 L</div></div><div class="sp"><div class="k">SCSP utilisation</div><div class="v num">93.9%</div></div><div class="sp"><div class="k">TSP utilisation</div><div class="v num">92.3%</div></div></div>
+<div class="sub" style="margin-top:0">SCSP and TSP utilisation rates (93.9% and 92.3%) are the highest of any head in the 2025 budget, substantially above capital (43.5%) and research (83.0%). Multiple institute and externally funded projects are explicitly structured around SC and tribal livelihood outcomes, including seabass seed production for SC families, integrated aqua-horti-poultry models, and skill development programmes across Gujarat, Tamil Nadu, West Bengal and Odisha.</div></div>`}
+
+function vContext(){
+  return`<div class="kpis">${kpi('','Marine exports','₹72,326 <span class="u">cr</span>','','FY 2025–26, a record')}${kpi('','Frozen shrimp','₹47,973 <span class="u">cr</span>','','Two-thirds of the total')}${kpi('','Effective US duty','<span style="color:var(--neg)">58.26</span><span class="u">%</span>','','From August 2025')}${kpi('','Farm-gate per kg','₹250–365','','Against ~₹275 production cost')}</div>
+<div class="cd prose"><h3>The trade shock</h3><p>The US imposed a 50% tariff on Indian goods effective 27 August 2025, stacking a 25% reciprocal tariff plus a 25% penalty over existing anti-dumping (2.49%) and countervailing (5.77%) duties, pushing the effective duty to 58.26%. US imports of Indian shrimp fell 43% year-on-year in August 2025. Farm-gate prices collapsed from ₹320–340/kg in Andhra Pradesh to below ₹250 within two weeks — below the ₹275 estimated production cost.</p>
+<h3>The diversion</h3><p>India's marine exports still hit a record ₹72,326 crore in FY 2025–26, with frozen shrimp at ₹47,973 crore. The sector survived by diverting volume: China imports rose roughly 10% year-to-date and EU imports rose roughly 38%. Black tiger shrimp exports surged 76% in August 2025, with China absorbing 60% — Gujarat farmers who had abandoned vannamei after disease losses led this shift.</p>
+<h3>What this means for the portfolio</h3><p>Cost per kilogram — feed conversion, survival, disease loss, yield per hectare — is the measure this portfolio should now be judged against. Species and market diversification, which the institute has been building, proved its value in real time. The insurance work became more relevant, not less. And halving the research head during the year these pressures peaked is the fact that will be hardest to explain to any external reviewer.</p></div>`}
+
+/* ═══════ research division files ═══════ */
+const RFILES=[
+  {ab:"AAHED",n:"Aquatic Animal Health & Environment Division",file:"Research Paper/Aquatic Animal Health and Environment Division.htm",c:"#A99BE0",
+   desc:"Disease surveillance, diagnostics and therapeutics, antimicrobial resistance monitoring, environmental monitoring, climate risk assessment, food safety and traceability.",
+   tags:["Health","Environment","Diagnostics","Vaccines"]},
+  {ab:"CCD",n:"Crustacean Culture Division",file:"Research Paper/Crustacean Culture Division.htm",c:"#BFDAF2",
+   desc:"Shrimp and crab production systems, soil and water amelioration, seaweed integration, geospatial planning, P. indicus genetic improvement and AI precision aquaculture.",
+   tags:["Shrimp","Crab","Biofloc","Seaweed"]},
+  {ab:"FCD",n:"Finfish Culture Division",file:"Research Paper/Finfish Culture Division.htm",c:"#93BEE8",
+   desc:"Captive breeding, nursery management, larval rearing and grow-out for seabass, red snapper, milkfish, grey mullet, pearlspot, seabream and brackishwater ornamentals.",
+   tags:["Seabass","Milkfish","Ornamentals","Breeding"]},
+  {ab:"NGBD",n:"Nutrition, Genetics & Biotechnology Division",file:"Research Paper/Nutrition, Genetics and Biotechnology Division.htm",c:"#C9C1F0",
+   desc:"Feed cost reduction through indigenous ingredients and fermentation, live feed production, genomics for economic traits, bioinformatics tools, and the flagship SIPNSF system.",
+   tags:["Feed","Genomics","SIPNSF","Bioinformatics"]},
+  {ab:"SSD",n:"Social Science Division",file:"Research Paper/Social Science Division.htm",c:"#7ED4C8",
+   desc:"Economic analysis, gender participation, livelihood integration, front-line demonstration, insurance model development and technology adoption.",
+   tags:["Livelihood","Insurance","Extension","Economics"]}
+];
+
+function vResearch(){
+  if(S.rOpen!=null){
+    const r=RFILES[S.rOpen];
+    return`<div class="ifr-wrap"><div class="ifr-bar"><button class="back" id="rBack"><svg class="ic" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>All divisions</button><div><div class="ifr-title">${r.n}</div><div class="ifr-code">${r.ab}</div></div><button class="back" id="rRetry" style="margin-left:auto">Retry images</button><a class="ifr-link" href="${r.file}" target="_blank" style="margin-left:12px">Open in new tab ↗</a></div><iframe class="ifr-frame" id="rFrame" src="${r.file}" onload="cleanIframe(this)"></iframe></div>`;
+  }
+  return`<div class="kpis">${kpi('','Divisions','5','','Research areas across the institute')}${kpi('','Source','ciba.res.in','','Division pages from the official website')}${kpi('','Content','Projects, labs, teams','','Research themes, ongoing and completed projects')}</div>
+<div class="sub" style="margin-bottom:18px">Click a division to view its research areas, projects, laboratories, patents and scientist team.</div>
+<div class="rdivs">${RFILES.map((r,i)=>`<button class="rdiv" data-ri="${i}"><div class="rbanner" style="background:${r.c}"></div><div class="rbody"><div class="rcode" style="color:${r.c}">${r.ab}</div><h4>${r.n}</h4><div class="rdesc">${r.desc}</div><div class="rmeta"><span>${r.tags.map(t=>`<b>${t}</b>`).join(' · ')}</span><span class="ropen">View →</span></div></div></button>`).join("")}</div>`;
+}
+
+function cleanIframe(ifr){
+  try{
+    const d=ifr.contentDocument;if(!d)return;
+    const s=d.createElement("style");
+    s.textContent=`
+      /* hide WP chrome */
+      header,.top-bar,.topbar,#masthead,.site-header,.navbar,.menu-header,
+      footer,.site-footer,#footer,.footer-area,.footer-widgets,
+      .sidebar,.widget-area,#secondary,.col-md-3,
+      .breadcrumbs,.fw-ext-breadcrumbs,
+      .hsa_front,.ditty-news-ticker,#ditty-wrapper,
+      [id*="night"],#font_resize,[class*="cookie"],
+      .comment-area,#comments,.navigation,.nav-links,
+      [style*="Premium Gaming"],[style*="premium gaming"],
+      div[style*="Responsible Gaming"],
+      [id*="nav_menu"]{display:none!important}
+      body{background:#fff!important;padding:20px 28px!important;margin:0!important;
+        font-family:Inter,system-ui,sans-serif!important;font-size:14px!important;
+        color:#2B3440!important;line-height:1.65!important;max-width:100%!important;
+        -webkit-font-smoothing:antialiased!important}
+      .fw-container,.container{max-width:100%!important;padding:0!important;width:100%!important}
+      .fw-main-row{padding:0 0 18px!important}
+      .fw-row{margin:0!important}
+      .fw-col-xs-12{padding:0!important}
+      h3.fw-special-title{font-size:20px!important;font-weight:700!important;color:#2B3440!important;
+        margin:28px 0 12px!important;padding-bottom:10px!important;
+        border-bottom:2px solid #A99BE0!important;letter-spacing:-.01em!important}
+      h3.fw-accordion-title{font-size:15px!important;font-weight:600!important;color:#4A3E86!important;
+        padding:14px 16px!important;margin:8px 0 0!important;background:#F8F6FE!important;
+        border-radius:10px!important;cursor:pointer!important;transition:background .12s!important;
+        border-left:3px solid #A99BE0!important}
+      h3.fw-accordion-title:hover{background:#EFECFB!important}
+      .fw-accordion-content{padding:14px 18px 18px!important;border-left:3px solid #EFF2F5!important;
+        margin-left:1px!important;margin-bottom:4px!important;color:#5A6577!important}
+      h4{font-size:14.5px!important;font-weight:600!important;color:#2B3440!important;margin:14px 0 8px!important}
+      table{width:100%!important;border-collapse:collapse!important;font-size:13.5px!important;margin:10px 0!important}
+      th{text-align:left!important;font-size:11px!important;font-weight:600!important;letter-spacing:.08em!important;
+        text-transform:uppercase!important;color:#8A94A6!important;padding:10px 12px!important;
+        border-bottom:2px solid #EFF2F5!important;background:#FAFBFC!important}
+      td{padding:10px 12px!important;border-bottom:1px solid #EFF2F5!important;vertical-align:top!important;color:#5A6577!important}
+      tr:hover td{background:#F8F9FB!important}
+      /* images — laid out as a responsive gallery */
+      img{max-width:100%!important;width:auto!important;height:auto!important;
+        border-radius:10px!important;box-shadow:0 2px 8px rgba(43,52,64,.10)!important;
+        border:1px solid #EFF2F5!important;background:#FAFBFC!important;
+        display:block!important;margin:0!important;object-fit:cover!important}
+      .cb-gal{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;
+        gap:12px!important;margin:12px 0 16px!important;align-items:start!important}
+      .cb-gal a,.cb-gal .cb-fig{display:block!important;margin:0!important;position:relative!important}
+      .cb-gal img{width:100%!important;height:158px!important;transition:transform .16s,box-shadow .16s!important}
+      .cb-gal a:hover img{transform:scale(1.02)!important;box-shadow:0 6px 18px rgba(43,52,64,.18)!important}
+      .cb-zoom{position:absolute!important;right:8px!important;bottom:8px!important;
+        background:rgba(43,52,64,.82)!important;color:#fff!important;font-size:10px!important;
+        padding:3px 7px!important;border-radius:6px!important;opacity:0!important;
+        transition:opacity .16s!important;pointer-events:none!important;font-weight:600!important;
+        letter-spacing:.04em!important}
+      .cb-gal a:hover .cb-zoom{opacity:1!important}
+      img.cb-fail{display:flex!important;min-height:110px!important;height:110px!important;
+        border:1px dashed #C9CFD8!important;background:#F6F8FA!important;box-shadow:none!important}
+      .cb-broken{display:flex!important;align-items:center!important;justify-content:center!important;
+        height:158px!important;border:1px dashed #C9CFD8!important;border-radius:10px!important;
+        background:#F6F8FA!important;color:#8A94A6!important;font-size:11px!important;
+        text-align:center!important;padding:10px!important;line-height:1.55!important;
+        text-decoration:none!important;transition:background .12s!important}
+      .cb-broken:hover{background:#F0F3F7!important;border-color:#A99BE0!important}
+      a{color:#8B7BD4!important}a:hover{color:#6B5BB4!important}
+      em{color:#8A94A6!important}
+      p{margin:0 0 10px!important}
+      ul,ol{padding-left:18px!important;margin:0 0 12px!important}
+      li{margin-bottom:5px!important}
+      .entry-content>section:first-child .fw-main-row:first-child{padding-top:0!important}
+    `;
+    d.head.appendChild(s);
+    fixImages(d);
+    /* scroll to top inside iframe */
+    d.documentElement.scrollTop=0;
+  }catch(e){/* cross-origin fallback — just show raw */}
+}
+
+/* The saved pages point at http:// image URLs on two different CIBA hosts.
+   Browsers block insecure requests from a local page, so we upgrade the
+   protocol and fall back through the known hosts before giving up. */
+const IMG_HOSTS=["https://ciba.res.in","https://ciba.icar.gov.in","http://ciba.res.in"];
+function fixImages(d){
+  /* upgrade links that wrap images too */
+  d.querySelectorAll('a[href^="http://"]').forEach(a=>{
+    a.setAttribute("href",a.getAttribute("href").replace(/^http:\/\//,"https://"));
+    a.setAttribute("target","_blank");a.setAttribute("rel","noopener");
+  });
+  d.querySelectorAll("img").forEach(img=>{
+    const raw=img.getAttribute("src")||"";
+    if(!raw||raw.startsWith("data:"))return;
+    img.removeAttribute("width");img.removeAttribute("height");
+    img.removeAttribute("srcset");img.removeAttribute("sizes");
+    img.style.height="";img.style.width="";
+    img.setAttribute("loading","lazy");
+    /* local/relative images (downloaded copies) are already correct — leave them */
+    if(!/^https?:\/\//i.test(raw))return;
+    const path=raw.replace(/^https?:\/\/[^/]+/,"");
+    const file=path.split("/").pop();
+    img.dataset.h="0";img.dataset.path=path;
+    img.addEventListener("error",function(){
+      const n=+(this.dataset.h||0);
+      if(n<IMG_HOSTS.length){this.dataset.h=n+1;this.src=IMG_HOSTS[n]+this.dataset.path;return;}
+      /* every host failed — show a diagnosable placeholder with a direct link */
+      const ph=d.createElement("a");
+      ph.className="cb-broken";
+      ph.setAttribute("href",IMG_HOSTS[0]+this.dataset.path);
+      ph.setAttribute("target","_blank");ph.setAttribute("rel","noopener");
+      ph.title="Could not load. Click to try opening it directly in a new tab.";
+      ph.innerHTML='<span>Not loaded<br><b style="font-weight:600;word-break:break-all">'+file+'</b><br><span style="color:#8B7BD4">open directly ↗</span></span>';
+      if(this.parentNode)this.parentNode.replaceChild(ph,this);
+    });
+    /* keep the page's own URL (https-upgraded) as the first attempt */
+    img.setAttribute("src",raw.replace(/^http:\/\//i,"https://"));
+  });
+  /* group runs of adjacent images into a tidy gallery grid */
+  d.querySelectorAll(".fw-accordion-content p, .fw-accordion-content, .entry-content p").forEach(p=>{
+    if(p.classList&&p.classList.contains("cb-gal"))return;
+    const kids=[...p.childNodes];let run=[];
+    const flush=()=>{
+      if(run.length<1){run=[];return;}
+      const g=d.createElement("div");g.className="cb-gal";
+      run[0].parentNode.insertBefore(g,run[0]);
+      run.forEach(el=>{
+        if(el.tagName==="IMG"){
+          const f=d.createElement("div");f.className="cb-fig";f.appendChild(el);g.appendChild(f);
+        }else{
+          const z=d.createElement("span");z.className="cb-zoom";z.textContent="View full";
+          el.appendChild(z);g.appendChild(el);
+        }
+      });
+      run=[];
+    };
+    kids.forEach(nd=>{
+      if(nd.nodeType===1&&nd.closest&&nd.closest(".cb-gal"))return;
+      const isImg=nd.nodeType===1&&(nd.tagName==="IMG"||(nd.tagName==="A"&&nd.querySelector("img")));
+      const isBlank=nd.nodeType===3&&!nd.textContent.replace(/ |\s/g,"");
+      const isBr=nd.nodeType===1&&nd.tagName==="BR";
+      if(isImg)run.push(nd);
+      else if(isBlank||isBr){/* keep the run alive across whitespace and breaks */}
+      else flush();
+    });
+    flush();
+  });
+}
+
+function vSrc(y){
+  const d=y===2025?{pp:"250 pp",issn:"ISSN 0976-5336",got:["Unified budget, p.27 — all heads with RE and expenditure to 31 December","Cadre strength, p.28 — granular breakdown of all 22 post types","Research project register, pp.29–34 — all 78 projects with codes, titles and PIs","Revenue generated, p.188 — all 17 engagement line items with counterparties and amounts","Divisional profiles, pp.35–40 — narrative descriptions of all five divisions and two centres","Training programmes, pp.158–160 — all 38 programmes with dates and participant counts","Awards and recognitions, p.189 — six named awards","Linkages, pp.190–191 — ICAR, national and international collaborating institutions","Executive summary and preface — headline figures and cover research"],gap:["Publication counts not extracted (appears to span pp.127–157)","Workshop and seminar delegate counts not totalled","Individual project narratives not summarised","Photographs and captions not catalogued"]}
+  :{pp:"288 pp",issn:"ISSN 0976-5336",got:["Unified budget, p.35 — including AINP Fish Health reported separately","Cadre strength, p.36 — group totals only (no post-level breakdown)","Executive summary and preface — headline figures and consultancy total","Consultancy revenue figure ₹100.04 L from preface","Cover research on blue swimmer crab breeding","Divisional profiles (narrative only)"],gap:["Project register extracted only to project 31","Line-item revenue table not extracted","Post-level cadre data not available in this edition","Training programme list not extracted"]};
+  return`<div class="kpis">${kpi('','Edition',`${y}`,'',`${d.pp} · ${d.issn}`)}${kpi('','Status','Loaded','<span class="dl up">verified</span>','Figures checked against source pages')}${kpi('','Expenditure window','1 Apr – 31 Dec','','Same basis both years')}${kpi('','Fields extracted',`${d.got.length}`,'',`${d.gap.length} known gaps`)}</div>
+<div class="g22"><div class="cd prose"><h3>Extracted and verified</h3><ul>${d.got.map(x=>`<li>${x}</li>`).join("")}</ul></div>
+<div class="cd prose"><h3>Not yet extracted</h3><ul>${d.gap.map(x=>`<li>${x}</li>`).join("")}</ul></div></div>`}
+
+function vMethod(){return`<div class="cd prose"><h3>What this is</h3><p>A two-year comparison of the ICAR-CIBA annual reports for 2024 and 2025. Every figure is taken from the printed reports and checked against the page it appears on. No figure is modelled, smoothed or inferred.</p><h3>The 2023 gap</h3><p>The 2023 annual report is not publicly reachable. Rather than interpolate a middle year, it is shown as absent throughout. This matters: two points give a direction, not a trend. Any statement here about a movement should be read as one year-on-year change, not a pattern.</p><h3>Like-for-like adjustments</h3><ul><li>TSP and SCSP appear as separate revenue heads in 2024 and inside Miscellaneous in 2025. They are excluded from the head-by-head comparison and reported separately.</li><li>The 2024 AINP Fish Health allocation (₹250.00 L RE) was reported outside that year's grand total and is excluded here for the same reason.</li><li>Expenditure is 1 April to 31 December in both years, not a full financial year. Utilisation percentages should be read with that in mind.</li></ul><h3>What cannot be answered from these documents</h3><ul><li>Farm-level adoption or production outcomes attributable to the institute.</li><li>Unit economics of any technology, including cost per kilogram.</li><li>Whether the research budget reduction is a policy decision, a scheme transition, or a ceiling imposed externally.</li><li>Whether the technical staff decline is voluntary attrition, transfer, or a frozen position.</li></ul><h3>External figures</h3><p>Export values, duty rates and farm-gate prices come from MPEDA provisional data and press reporting between August and December 2025. They provide context only and are not drawn from the annual reports.</p></div>`}
+
+function vLog(){
+  const checks=[["Budget totals","2024 grand total ₹8,444 L and 2025 ₹8,414 L confirmed against printed totals","ok"],["Head arithmetic","Sum of all heads reconciles to the printed grand total in both years","ok"],["Cadre totals","175 sanctioned, 109 filled, 66 vacant confirmed in both reports","ok"],["Cadre granularity","2025 post-level table sums to group table; 2024 has group totals only","ok"],["Project count","78 projects counted across 2025 register, matching divisional sub-totals","ok"],["Division split","CCD 10, FCD 13, AAHED 23, NGBD 15, SSD 8, KRC 4, NGRC 5 = 78","ok"],["Funding split","41 institute + 37 external = 78, confirmed from project codes (SIL vs SOL/COP)","ok"],["Engagement table","17 rows sum to ₹1,21,62,000, matching printed total on p.188","ok"],["Training count","38 programmes counted; participant total ~1,728 summed from printed figures","ok"],["TSP/SCSP basis","₹143.04 L + ₹259.97 L confirmed; different line placement noted and normalised","ok"],["Revenue statement","p.27 states ₹196.70 L; table totals ₹121.62 L. ₹75.08 L gap. Unresolved.","fail"],["SIPNSF yield","2024 and 2025 figures use different systems, not reconciled in either report","warn"],["2023 report","Not publicly reachable. Series incomplete.","fail"]];
+  return`<div class="cd"><div class="ch"><h3>${checks.length} checks run</h3></div><div class="tw"><table class="tbl"><thead><tr><th>Check</th><th>Result</th><th style="text-align:right">Status</th></tr></thead><tbody>${checks.map(([k,v,s])=>`<tr><td style="font-weight:500">${k}</td><td class="ty" style="max-width:400px;line-height:1.55">${v}</td><td class="am"><span class="dl ${s==='ok'?'up':s==='warn'?'fl':'dn'}">${s==='ok'?'Passed':s==='warn'?'Open':'Unresolved'}</span></td></tr>`).join("")}</tbody></table></div></div>`}
+
+function vNotes(){
+  if(!S.notes.length)return`<div class="cd"><div class="empty"><b>No notes yet</b>Use the + button in the header to add a review note. Notes live in this browser session and can be exported as CSV.</div></div>`;
+  return`<div class="cd"><div class="ch"><h3>${S.notes.length} note${S.notes.length>1?'s':''}</h3></div><div class="nlist">${S.notes.map((n,i)=>`<div class="nt"><span style="flex:1">${n.t}<small>${n.d}</small></span><button data-del="${i}" aria-label="Delete">✕</button></div>`).join("")}</div><div class="sub" style="margin-top:14px">Notes are session-only. Export them if you need to keep them.</div></div>`}
+
+function vSearch(){
+  const q=S.q.toLowerCase();const hit=[];
+  FD.forEach(f=>{if((f.h+f.p+f.m+f.l).toLowerCase().includes(q))hit.push(["Finding",f.h,f.p.slice(0,100)+"…","findings"])});
+  H.forEach(h=>{if(h.n.toLowerCase().includes(q))hit.push(["Budget head",h.n,`2024 ₹${L(vs(h)[0])} L · 2025 ₹${L(vs(h)[1])} L`,"budget"])});
+  CAD.forEach(c=>{if((c.g+c.d).toLowerCase().includes(q))hit.push(["Cadre",c.g,`${c.f[1]} of ${c.s} filled`,"cadre"])});
+  DIV.forEach(d=>{if((d.n+d.ab+d.desc).toLowerCase().includes(q))hit.push(["Division",d.n,`${d.p} projects · ${d.ab}`,"portfolio"])});
+  ENG.forEach(([n,s,c,cl,v])=>{if((s+c+cl).toLowerCase().includes(q))hit.push(["Engagement",s,`${c} · ₹${v.toFixed(2)} L`,"revenue"])});
+  AWARDS.forEach(a=>{if(a.toLowerCase().includes(q))hit.push(["Award",a.split("—")[0]?.trim(),a,"training"])});
+  TRK.forEach(t=>{if((t.h+t.s.map(s=>s.t).join(" ")).toLowerCase().includes(q))hit.push(["Progress",t.h,t.s[t.s.length-1].t.slice(0,100)+"…","progress"])});
+  RFILES.forEach(r=>{if((r.n+r.ab+r.desc+r.tags.join(" ")).toLowerCase().includes(q))hit.push(["Research",r.n,r.ab+" · "+r.tags.join(", "),"research"])});
+  S.notes.forEach(n=>{if(n.t.toLowerCase().includes(q))hit.push(["Note",n.t,n.d,"notes"])});
+  if(!hit.length)return`<div class="cd"><div class="empty"><b>No matches for "${S.q}"</b>Try a budget head, division name, firm, or a word from a finding.</div></div>`;
+  return`<div class="cd"><div class="ch"><h3>${hit.length} result${hit.length>1?'s':''} for "${S.q}"</h3></div><div class="tw"><table class="tbl"><tbody>${hit.map(([t,h,d,v])=>`<tr><td style="width:110px"><span class="dl fl">${t}</span></td><td><div style="font-weight:500">${h}</div><div style="font-size:12.5px;color:var(--ink2)">${d}</div></td><td class="am"><button class="mn" data-go="${v}">Open</button></td></tr>`).join("")}</tbody></table></div></div>`}
+
+/* ═══════ render ═══════ */
+let donutChart=null;
+function render(){
+  const [t,d]=TI[S.v]||TI.overview;
+  $("#pgT").textContent=t;$("#pgD").textContent=d;
+  const ntcViews=["overview","budget","cadre","portfolio","findings","revenue","progress","training","context"];
+  $("#ntcBox").innerHTML=ntcViews.includes(S.v)?`<div class="ntc"><svg class="ic" viewBox="0 0 24 24"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg><div>The 2023 annual report is not loaded. Every comparison here is two years wide. Nothing has been estimated.</div><button onclick="location.href='${MAILTO}'">Request it</button></div>`:'';
+  const V=$("#view");
+  V.innerHTML=({overview:vOverview,budget:vBudget,cadre:vCadre,portfolio:vPortfolio,findings:vFindings,revenue:vRevenue,progress:vProgress,training:vTraining,context:vContext,research:vResearch,src25:()=>vSrc(2025),src24:()=>vSrc(2024),src23:()=>`<div class="cd"><div class="empty"><b>Not loaded</b>The 2023 annual report is not publicly reachable. Request it from the institute to complete the three-year series.</div></div><button class="bout" style="margin-top:14px;max-width:300px" onclick="location.href='${MAILTO}'">Request 2023 report by email</button>`,method:vMethod,log:vLog,notes:vNotes,search:vSearch}[S.v]||vOverview)();
+  wire();
+}
+function wire(){
+  $$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+  $$("[data-fd]").forEach(b=>b.addEventListener("click",()=>b.classList.toggle("open")));
+  $$("[data-del]").forEach(b=>b.addEventListener("click",()=>{S.notes.splice(+b.dataset.del,1);const nc=document.getElementById("nCnt");if(nc)nc.textContent=S.notes.length;render()}));
+  $$("th[data-sk]").forEach(t=>t.addEventListener("click",()=>{const k=+t.dataset.sk;S.sort=S.sort.k===k?{k,d:-S.sort.d}:{k,d:1};render()}));
+  $$("tr[data-div]").forEach(r=>r.addEventListener("click",()=>{const i=DIV.findIndex(d=>d.ab===r.dataset.div);if(i>=0&&$("#divDetail"))$("#divDetail").innerHTML=divDetail(i)}));
+  /* research card clicks */
+  $$("[data-ri]").forEach(b=>b.addEventListener("click",()=>{S.rOpen=+b.dataset.ri;render();}));
+  const rb=$("#rBack");if(rb)rb.addEventListener("click",()=>{S.rOpen=null;render();});
+  const rr=$("#rRetry");if(rr)rr.addEventListener("click",()=>{const f=$("#rFrame");if(f){toast("","Reloading images…");f.src=f.src;}});
+  if($("#cols"))drawStack();
+  if($("#bars"))drawBars();
+  if($("#donut"))drawDonut();
+}
+
+/* ═══════ stack chart ═══════ */
+function drawStack(){
+  const MH=220,MT=Math.max(...TOT[S.b]);
+  const shown=H.filter(h=>!S.hid.has(h.n));
+  const c=$("#cols");
+  c.innerHTML=[["2023",null],["2024",0],["2025",1]].map(([yr,idx])=>{
+    if(idx===null)return`<div class="col gh"><div class="cap" style="color:var(--ink3)">Not loaded</div>${H.map(()=>`<div class="seg" style="height:${MH/6-5}px"></div>`).join("")}<div class="yr">2023</div></div>`;
+    return`<div class="col"><div class="cap">₹${L(TOT[S.b][idx])} L</div>${shown.map(h=>`<div class="seg" title="${h.n}: ₹${L(vs(h)[idx])} L" style="height:${Math.max(6,vs(h)[idx]/MT*MH)}px;background:${h.c}"></div>`).join("")}<div class="yr">${yr}</div></div>`}).join("");
+  $("#leg").innerHTML=H.map(h=>`<button data-h="${h.n}" class="${S.hid.has(h.n)?'off':''}"><i style="background:${h.c}"></i>${h.n}</button>`).join("");
+  $$("#leg button").forEach(b=>b.addEventListener("click",()=>{const n=b.dataset.h;S.hid.has(n)?S.hid.delete(n):S.hid.add(n);drawStack()}));
+  setTimeout(drawRibbons,40);
+}
+function drawRibbons(){
+  const svg=$("#ribs");if(!svg)return;const wrap=svg.parentElement,W=wrap.clientWidth,H2=wrap.clientHeight;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H2}`);
+  const cs=[...$("#cols").children].map(c=>[...c.querySelectorAll(".seg")]);
+  const box=wrap.getBoundingClientRect();const shown=H.filter(h=>!S.hid.has(h.n));let out="";
+  const L2=cs[1],R2=cs[2];if(!L2||!R2){svg.innerHTML="";return}
+  L2.forEach((el,i)=>{if(!R2[i])return;const a=el.getBoundingClientRect(),b=R2[i].getBoundingClientRect();const x1=a.right-box.left,x2=b.left-box.left,y1=a.top-box.top,y1b=a.bottom-box.top,y2=b.top-box.top,y2b=b.bottom-box.top,m=(x1+x2)/2;
+    out+=`<path d="M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2} L${x2} ${y2b} C${m} ${y2b} ${m} ${y1b} ${x1} ${y1b} Z" fill="${shown[i].c}" opacity=".16"/>`});
+  svg.innerHTML=out}
+addEventListener("resize",()=>setTimeout(drawRibbons,60));
+
+function drawBars(){
+  const _bmax=Math.max(1,...CAD.map(x=>x.f[1]));
+  $("#bars").innerHTML=CAD.map((c,i)=>`<div class="bc ${c.g==='Technical'?'hi':''}" data-cad="${i}"><div class="bv num">${c.f[1]}</div><div class="br" style="height:${c.f[1]/_bmax*100}%"></div><div class="bl">${c.g}<br><span style="color:var(--ink3)">of ${c.s}</span></div></div>`).join("");
+  $$("[data-cad]").forEach(b=>{b.addEventListener("mouseenter",()=>{const c=CAD[+b.dataset.cad],m=c.f[1]-c.f[0];
+    $("#barN").textContent=`${c.g}: ${c.f[1]} filled of ${c.s} sanctioned, ${(100-c.f[1]/c.s*100).toFixed(0)}% vacant`+(m?`, ${m>0?"up":"down"} ${Math.abs(m)} on 2024.`:", unchanged.")+` ${c.d}.`});
+    b.addEventListener("click",()=>go("cadre"))});
+}
+function drawDonut(){
+  if(donutChart)donutChart.destroy();
+  donutChart=new Chart($("#donut"),{type:"doughnut",data:{labels:DIV.map(d=>d.n),datasets:[{data:DIV.map(d=>d.p),backgroundColor:DIV.map(d=>d.c),borderWidth:3,borderColor:"#fff",hoverOffset:6}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:"68%",onClick:(_,el)=>{if(el.length&&$("#divDetail"))$("#divDetail").innerHTML=divDetail(el[0].index)},
+      plugins:{legend:{position:"bottom",labels:{boxWidth:9,boxHeight:9,usePointStyle:true,pointStyle:"rectRounded",color:"#8A94A6",font:{family:"Inter",size:11},padding:10}},tooltip:{callbacks:{label:c=>`${c.parsed} projects · ${(c.parsed/projTot()*100).toFixed(0)}%`}}}}});
+}
+render();
+</script></body></html>
